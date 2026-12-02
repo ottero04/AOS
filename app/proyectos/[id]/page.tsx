@@ -29,7 +29,7 @@ export default async function ProyectoPage({ params }: Params) {
   const gallery = (project.additionalImages ?? []).filter(isSafeHttpUrl)
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="dark flex min-h-screen flex-col bg-surface text-ink">
       <Header />
       <main className="flex-1 bg-surface pt-18">
         <section className="border-b border-line bg-surface-raised py-14">
@@ -88,11 +88,11 @@ export default async function ProyectoPage({ params }: Params) {
               </div>
             )}
 
-            <div className="mt-16 rounded-xl bg-ink-strong p-8 text-center sm:p-10">
+            <div className="mt-16 kd-ring relative overflow-hidden rounded-xl bg-night-2 p-8 text-center sm:p-10">
               <h2 className="text-h2 text-[#F3F6FB]">¿Quieres algo así para tu negocio?</h2>
               <p className="mx-auto mt-3 max-w-xl text-[#D5DDEA]">Cuéntame tu idea y te propongo la mejor forma de construirla.</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <Button asChild size="lg" className="bg-[#F3F6FB] text-ink-strong hover:bg-white">
+                <Button asChild size="lg" className="kd-btn-glow">
                   <Link href="/#contacto">Cuéntame tu proyecto</Link>
                 </Button>
                 <a

@@ -1,7 +1,7 @@
 ---
 version: 1.0
 name: Kodeia
-description: Software y automatización. Interfaz clara, precisa y premium para una empresa de software del Cauca (Colombia). Fondos claros amplios, un solo azul de acción, titulares grandes y apretados, secciones que alternan claro y azul noche. Sin degradados.
+description: Software y automatización. Interfaz clara, precisa y premium para una empresa de software del Cauca (Colombia). Página pública oscura (azul noche) con brillos de color azul y ámbar, vidrio y movimiento suave; un solo azul de acción y titulares grandes y apretados. El panel de administración sigue en tema claro.
 
 colors:
   brand: "#2450E0"          # azul Kodeia: botones principales, enlaces, la K del logo
@@ -23,7 +23,7 @@ colors:
   brand-on-dark: "#93AEFF"
   line-on-dark: "#22304A"
   raised-on-dark: "#111C31"
-  # tema oscuro (preparado, no activo)
+  # tema oscuro (activo en la página pública; fondo #070E1B)
   dark:
     brand: "#6B8EFF"
     brand-strong: "#93AEFF"
@@ -80,17 +80,19 @@ components:
 Kodeia es **software y automatización** para empresas. La interfaz debe sentirse **confiable, segura, moderna, cercana, precisa y premium**: mucho aire, pocos elementos por sección, titulares grandes y apretados, y un solo azul que marca todo lo que se puede tocar. El "producto" son interfaces y flujos, así que en lugar de fotografía se muestran **capturas reales de trabajos dentro de marcos de navegador o celular** y **ilustraciones de interfaz hechas con HTML** (flujos, mensajes, paneles).
 
 **Rasgos clave**
-- Fondos claros dominantes; las secciones "premium" van en azul noche a todo el ancho. El cambio de color separa las secciones: no hacen falta líneas.
-- Un solo color de acción (azul Kodeia). El ámbar solo aparece como punto o detalle mínimo (≈2 %).
-- Sin degradados, sin texturas, sin sombras salvo en la tarjeta destacada.
+- La página pública va en tema oscuro (clase `.dark`, fondo #070E1B). El panel de administración sigue en tema claro.
+- Brillos de color: luces difusas azul (#2450E0 / #6B8EFF) y ámbar detrás del contenido, que se mueven lento. Rejilla técnica tenue que se ilumina bajo el mouse en la portada.
+- Degradados permitidos solo en: titulares destacados (`.kd-text-grad`, azul → azul claro), barras de progreso, bordes de luz (`.kd-ring`) y líneas separadoras. Botones, tarjetas y textos de párrafo van en color sólido.
+- Superficies de vidrio (`.kd-glass`) para paneles y notificaciones.
+- Un solo color de acción (azul Kodeia #2450E0, con resplandor). El ámbar solo como punto, estado "en curso" o detalle (≈2–4 %).
 - Titulares en Plus Jakarta Sans 800 con tracking negativo; texto en Inter.
 - Íconos de línea (Lucide), nunca emojis.
 
 ## 2. Proporción de color
-70 % fondos claros (surface, surface-raised) · 20 % azul noche y textos · 8 % azul Kodeia · 2 % ámbar.
+Página pública: 70 % azul noche (#070E1B, #0B1A33, #111C31) · 18 % textos claros · 9 % azul Kodeia y brillos · 3 % ámbar. Panel: proporción clara original.
 
 ## 3. Ritmo de la página principal
-Portada clara (a pantalla completa) → Servicios (blanco) → Productos (azul noche) → Casos y trabajos (claro) → Sobre mí (blanco) → Contacto (claro) → Pie (azul noche).
+Portada oscura a pantalla completa (texto a la izquierda, panel de automatización inclinado en 3D a la derecha con notificaciones flotantes) → franja de herramientas en movimiento → Servicios → Productos (Rutek) → Casos y trabajos → Sobre mí → Contacto → Pie. Las secciones se separan con una línea de luz (`.kd-topline`) y brillos distintos.
 
 ## 4. Tipografía
 - Un titular por sección (h2), precedido de un *eyebrow* en `label` color brand.
@@ -101,13 +103,16 @@ Portada clara (a pantalla completa) → Servicios (blanco) → Productos (azul n
 ## 5. Componentes
 - **Un solo botón principal por pantalla.** El resto: botón secundario o enlace de texto.
 - Áreas táctiles ≥ 44 px.
-- Tarjetas con borde de 1 px y radio 16; sombra solo si es la destacada.
+- Tarjetas con borde de 1 px y radio 16, fondo de vidrio; brillo que sigue al mouse (`.kd-spot`). La destacada lleva borde de luz giratorio (`.kd-ring`).
 - Etiquetas (chips) con radio 6; estados (Funcionando, En desarrollo) en pill.
-- Menú: transparente sobre la portada, translúcido con desenfoque al bajar.
+- Menú: enlaces dentro de una píldora de vidrio; transparente sobre la portada, oscuro translúcido con desenfoque al bajar.
 
 ## 6. Movimiento
-- Transiciones de 200–300 ms, curva suave. Al presionar un botón: `scale(0.97)`.
-- Aparición suave al hacer scroll (sube 12 px y aparece). Todo se desactiva con `prefers-reduced-motion`.
+- Transiciones de 200–500 ms, curva suave. Al presionar un botón: `scale(0.97)`; el principal tiene un destello al pasar el mouse.
+- Portada: palabras del titular que entran una a una con desenfoque; panel que se inclina con el mouse; pasos que se completan en bucle; notificaciones que flotan.
+- Brillos que se desplazan lento (16–20 s); texto destacado con un brillo que lo recorre.
+- Aparición suave al hacer scroll (CSS nativo y, si el navegador no lo soporta, con IntersectionObserver).
+- Todo se desactiva con `prefers-reduced-motion`. Sin librerías de animación: solo CSS y React.
 
 ## 7. Contraste (verificado)
 Blanco sobre brand 6.4:1 · brand sobre surface 6.0:1 · ink sobre surface 12.1:1 · ink-muted sobre surface 5.8:1 · on-dark-muted sobre azul noche 7.2:1 · **ámbar sobre blanco 2.0:1 → prohibido como texto**.
@@ -117,7 +122,7 @@ Blanco sobre brand 6.4:1 · brand sobre surface 6.0:1 · ink sobre surface 12.1:
 
 ## 9. Hacer / No hacer
 **Hacer:** mucho espacio en blanco · titulares cortos · un mensaje por sección · capturas reales de trabajos · estados honestos ("En desarrollo").
-**No hacer:** degradados · más de un color de acción · ámbar como texto · sombras en todas las tarjetas · emojis · copiar la identidad visual de otras marcas.
+**No hacer:** degradados en botones, tarjetas o párrafos · fondos claros en la página pública · más de un color de acción · ámbar como texto · sombras en todas las tarjetas · emojis · copiar la identidad visual de otras marcas.
 
 ## 10. Guía para agentes de IA
-"Usa el DESIGN.md de Kodeia: fondo #F6F8FB, tarjetas blancas con borde #E1E6EF y radio 16, titulares Plus Jakarta Sans 800 color #0B1A33 con tracking negativo, texto Inter #24324A, un único color de acción #2450E0 (hover #1A3BAE), punto ámbar #F2A93B solo como detalle, secciones premium en #0B1A33. Sin degradados, íconos Lucide de línea, áreas táctiles de 44 px."
+"Usa el DESIGN.md de Kodeia: página oscura con fondo #070E1B, brillos difusos azul #2450E0 y ámbar #F2A93B, tarjetas de vidrio rgba(17,28,49,.62) con borde rgba(147,174,255,.14) y radio 16, titulares Plus Jakarta Sans 800 color #F3F6FB con tracking negativo y frase destacada en degradado #6B8EFF → #DCE5FF, texto Inter #D5DDEA, un único botón de acción #2450E0 con resplandor, ámbar solo como detalle, íconos Lucide de línea, áreas táctiles de 44 px y movimiento suave que respeta prefers-reduced-motion."

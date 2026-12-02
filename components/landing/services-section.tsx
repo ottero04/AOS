@@ -1,4 +1,5 @@
 import { Globe, Workflow, Code2, Check } from "lucide-react"
+import { PointerVars } from "@/components/motion/pointer-vars"
 
 const services = [
   {
@@ -26,21 +27,29 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section id="servicios" className="relative border-t border-line bg-surface-raised py-24 sm:py-28">
+    <section id="servicios" className="relative overflow-hidden py-24 sm:py-32">
+      <div className="kd-topline" aria-hidden />
+      <div className="kd-glow kd-drift-a left-1/2 top-24 h-[360px] w-[720px] -translate-x-1/2 bg-brand-fill opacity-[0.12]" aria-hidden />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="text-label font-semibold uppercase tracking-[0.08em] text-brand">Servicios</p>
-          <h2 className="mt-3 text-h2 sm:text-h1">Tres formas de ahorrarle trabajo a tu negocio</h2>
+          <h2 className="mt-3 text-h2 sm:text-h1">
+            Tres formas de <span className="kd-text-grad">ahorrarle trabajo</span> a tu negocio
+          </h2>
           <p className="mt-5 text-body-lg text-ink">
             Empiezo por entender cómo trabajas hoy. Después te propongo la solución más simple que resuelva el problema.
           </p>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {services.map((s) => (
-            <article key={s.title} className="reveal group flex flex-col rounded-xl border border-line bg-surface-raised p-8 transition-colors duration-300 hover:border-brand/40">
-              <span className="flex size-12 items-center justify-center rounded-lg bg-brand-soft transition-colors duration-300 group-hover:bg-brand">
-                <s.icon className="size-6 text-brand transition-colors duration-300 group-hover:text-white" aria-hidden />
+          {services.map((s, i) => (
+            <article
+              key={s.title}
+              className={`reveal kd-spot group relative flex flex-col rounded-xl border border-line bg-surface-raised/70 p-8 backdrop-blur transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_30px_60px_-30px_rgba(36,80,224,0.6)] ${i === 1 ? "kd-ring" : ""}`}
+            >
+              <PointerVars />
+              <span className="relative flex size-12 items-center justify-center rounded-lg bg-brand-fill shadow-[0_8px_24px_-6px_rgba(36,80,224,0.8)] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
+                <s.icon className="size-6 text-white" aria-hidden />
               </span>
               <h3 className="mt-6 text-h3">{s.title}</h3>
               <p className="mt-3 text-body text-ink">{s.promise}</p>

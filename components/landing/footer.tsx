@@ -17,7 +17,8 @@ export function Footer({ content }: { content: SiteContent }) {
   const hasSocial = getSocialLinks(content).length > 0
 
   return (
-    <footer className="bg-ink-strong text-[#D5DDEA]">
+    <footer className="relative bg-night text-[#D5DDEA]">
+      <div className="kd-topline" aria-hidden />
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link href="/" aria-label="Kodeia — Inicio" className="inline-block rounded-lg">

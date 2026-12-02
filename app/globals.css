@@ -8,7 +8,9 @@
    Tema claro activo. Los valores oscuros están listos en .dark
    (se activan agregando la clase "dark" al <html>).
    Proporción: 70 % fondos claros · 20 % azul noche · 8 % azul Kodeia · 2 % ámbar.
-   Sin degradados. El ámbar nunca va como texto sobre fondo claro.
+   La página pública usa el tema oscuro (clase .dark) con brillos de color
+   (luces difusas azul y ámbar) y texto con degradado solo en titulares.
+   Los botones y tarjetas van en color sólido. El ámbar nunca va como texto sobre fondo claro.
    ============================================================ */
 :root {
   /* Marca */
@@ -27,6 +29,11 @@
   /* Estados */
   --success: #0F7A55;
   --danger: #C0352B;
+  /* Relleno del botón principal (igual en claro y oscuro) y fondos noche que no cambian con el tema */
+  --brand-fill: #2450E0;
+  --brand-fill-hover: #1A3BAE;
+  --night: #070E1B;
+  --night-2: #0B1A33;
 
   /* Variables que usan los componentes del panel (shadcn), mapeadas a la marca */
   --background: var(--surface);
@@ -78,6 +85,10 @@
   --primary-foreground: #0A1222;
   --muted: #16223A;
   --sidebar: #070E1B;
+  --surface: #070E1B;
+  --success: #3CCB8E;
+  --danger: #F07167;
+  --brand-fill-hover: #3A63F0;
 }
 
 @theme inline {
@@ -98,6 +109,10 @@
   --color-line: var(--line);
   --color-success: var(--success);
   --color-danger: var(--danger);
+  --color-brand-fill: var(--brand-fill);
+  --color-brand-fill-hover: var(--brand-fill-hover);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
 
   /* Escala tipográfica de Kodeia: text-display, text-h1, text-body-lg... */
   --text-display: 4rem;
@@ -213,4 +228,116 @@ html[data-scroll-behavior="smooth"] {
       animation-range: entry 0% entry 35%;
     }
   }
+}
+
+/* Revelado con JavaScript (navegadores sin animation-timeline): ver components/motion/reveal-observer.tsx */
+html.kd-js .reveal-js { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+html.kd-js .reveal-js.is-in { opacity: 1; transform: none; }
+
+/* ============================================================
+   Efectos premium de la página pública
+   ============================================================ */
+
+/* Luces difusas de fondo que se mueven lento */
+.kd-glow { position: absolute; border-radius: 9999px; filter: blur(90px); pointer-events: none; will-change: transform; }
+@keyframes kd-drift-a { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-60px,40px,0) scale(1.12); } }
+@keyframes kd-drift-b { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(50px,-30px,0) scale(.9); } }
+.kd-drift-a { animation: kd-drift-a 16s ease-in-out infinite; }
+.kd-drift-b { animation: kd-drift-b 20s ease-in-out infinite; }
+
+/* Rejilla técnica, con una zona iluminada que sigue al mouse (--mx, --my) */
+.kd-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.kd-grid-lit {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(147,174,255,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(147,174,255,.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%);
+  mask-image: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%);
+}
+
+/* Texto con degradado de marca, con un brillo que recorre las letras */
+.kd-text-grad {
+  background-image: linear-gradient(100deg, #6B8EFF 0%, #93AEFF 35%, #DCE5FF 50%, #93AEFF 65%, #6B8EFF 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: kd-shimmer 7s ease-in-out infinite;
+}
+@keyframes kd-shimmer { 0%,100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
+
+/* Palabras del titular que entran una a una */
+@keyframes kd-word { from { opacity: 0; transform: translateY(.45em); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.kd-word { display: inline-block; animation: kd-word .9s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Entrada general escalonada (usar style={{ animationDelay }}) */
+@keyframes kd-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.kd-rise { animation: kd-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Tarjetas flotantes */
+@keyframes kd-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.kd-float { animation: kd-float 6s ease-in-out infinite; }
+@keyframes kd-pop { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+.kd-pop { animation: kd-pop .7s cubic-bezier(.2,.8,.2,1.1) both; }
+
+/* Superficie de vidrio */
+.kd-glass {
+  background: rgba(17,28,49,.62);
+  border: 1px solid rgba(147,174,255,.14);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Borde con luz que gira (tarjeta destacada) */
+@property --kd-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.kd-ring { position: relative; isolation: isolate; }
+.kd-ring::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; z-index: -1;
+  background: conic-gradient(from var(--kd-angle), transparent 0deg, rgba(107,142,255,.9) 60deg, transparent 120deg, transparent 200deg, rgba(242,169,59,.7) 250deg, transparent 300deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: kd-spin 6s linear infinite;
+}
+@keyframes kd-spin { to { --kd-angle: 360deg; } }
+
+/* Tarjeta con brillo que sigue al mouse (--mx, --my los pone SpotlightCard) */
+.kd-spot { position: relative; overflow: hidden; }
+.kd-spot::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(107,142,255,.16), transparent 60%);
+}
+.kd-spot:hover::after { opacity: 1; }
+
+/* Botón principal con resplandor y destello al pasar el mouse */
+.kd-btn-glow { position: relative; overflow: hidden; box-shadow: 0 10px 30px -8px rgba(36,80,224,.85), inset 0 1px 0 rgba(255,255,255,.22); }
+.kd-btn-glow::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: skewX(-20deg); transition: left .7s ease;
+}
+.kd-btn-glow:hover::after { left: 130%; }
+
+/* Franja de herramientas que se desplaza sin fin */
+@keyframes kd-marquee { to { transform: translateX(-50%); } }
+.kd-marquee { display: flex; width: max-content; animation: kd-marquee 32s linear infinite; }
+.kd-marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.kd-marquee-mask:hover .kd-marquee { animation-play-state: paused; }
+
+/* Punto que late */
+@keyframes kd-ping { 75%,100% { transform: scale(2.4); opacity: 0; } }
+.kd-ping { animation: kd-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+
+/* Línea de luz en el borde superior de una sección */
+.kd-topline { position: absolute; left: 50%; top: 0; height: 1px; width: min(880px, 90%); transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(107,142,255,.7), rgba(242,169,59,.5), transparent); }
+
+/* Escritura en curso (tres puntos) */
+@keyframes kd-dot { 0%,80%,100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.kd-typing span { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: currentColor; animation: kd-dot 1.2s infinite; }
+.kd-typing span:nth-child(2) { animation-delay: .15s; } .kd-typing span:nth-child(3) { animation-delay: .3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kd-word, .kd-rise, .kd-pop { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .kd-marquee, .kd-float, .kd-drift-a, .kd-drift-b, .kd-text-grad, .kd-ring::before, .kd-ping { animation: none !important; }
+  html.kd-js .reveal-js { opacity: 1; transform: none; }
 }
