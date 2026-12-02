@@ -1,4 +1,6 @@
-# AOS — Página web y panel de administración
+# Kodeia — Página web y panel de administración
+
+Sitio de **Kodeia · Software y automatización** (kodeia.co). Next.js en Vercel con base de datos Neon (Postgres).
 
 Next.js en Vercel. Panel privado en `/admin/login` (cualquier otra ruta de `/admin` sin sesión responde 404).
 
@@ -13,7 +15,9 @@ Next.js en Vercel. Panel privado en `/admin/login` (cualquier otra ruta de `/adm
 | `BLOB_READ_WRITE_TOKEN` | Sí | La pone Vercel al conectar Blob (imágenes de proyectos) |
 | `RESEND_API_KEY` | Opcional | Envía a tu correo cada mensaje del formulario de contacto |
 | `CONTACT_TO_EMAIL` | Opcional | Correo de respaldo para los avisos (lo normal es configurarlo en el panel → Configuración → Contenido → Notificaciones) |
-| `CONTACT_FROM_EMAIL` | Opcional | Remitente verificado en Resend, ej. `AOS Web <web@aotesoft.com>` |
+| `NEXT_PUBLIC_SITE_URL` | Opcional | URL pública, ej. `https://kodeia.co` (para metadatos e imagen al compartir) |
+| `NEXT_PUBLIC_RUTEK_URL` | Opcional | Enlace a la página de Rutek; mientras esté vacío, el botón abre WhatsApp |
+| `CONTACT_FROM_EMAIL` | Opcional | Remitente verificado en Resend, ej. `Kodeia Web <hola@kodeia.co>` (requiere verificar el dominio en Resend) |
 
 Las tablas de la base de datos se crean solas la primera vez.
 
@@ -35,3 +39,9 @@ Las tablas de la base de datos se crean solas la primera vez.
 **Creo que alguien entró:** cambia `ADMIN_PASSWORD` y `SESSION_SECRET` en Vercel y haz Redeploy (eso invalida todas las sesiones). Revisa Configuración → Registro de inicios de sesión.
 
 **Me están atacando con tráfico:** Vercel → proyecto → Firewall → activar *Attack Mode*.
+
+## Marca
+
+- Colores, tipografía y radios: `app/globals.css` (tokens `brand`, `ink-strong`, `surface`, etc.).
+- Logo: `components/brand/logo.tsx` (SVG). Imágenes en `public/brand/`. Favicon: `app/icon.svg` y `app/favicon.ico`.
+- Casos de éxito: panel → Automatizaciones → "Publicar como caso de éxito" (requiere permiso del cliente).

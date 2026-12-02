@@ -2,28 +2,27 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Menu, X, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Logo } from "@/components/brand/logo"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
-  { href: "/#nosotros", id: "nosotros", label: "Nosotros" },
   { href: "/#servicios", id: "servicios", label: "Servicios" },
-  { href: "/#automatizacion", id: "automatizacion", label: "AOS Flow", badge: true },
-  { href: "/proyectos", id: "proyectos", label: "Proyectos" },
+  { href: "/#productos", id: "productos", label: "Productos" },
+  { href: "/#casos", id: "casos", label: "Casos" },
+  { href: "/#sobre-mi", id: "sobre-mi", label: "Sobre mí" },
 ]
 
 export function Header() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState<string>("")
+  const [active, setActive] = useState("")
 
-  // Fondo transparente sobre la portada oscura; sólido al bajar
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
@@ -32,7 +31,7 @@ export function Header() {
   // Resalta la sección visible en la página principal
   useEffect(() => {
     if (pathname !== "/") {
-      setActive(pathname.startsWith("/proyectos") ? "proyectos" : "")
+      setActive(pathname.startsWith("/proyectos") ? "casos" : "")
       return
     }
     const ids = [...navLinks.map((l) => l.id), "contacto"]
@@ -50,7 +49,6 @@ export function Header() {
     return () => observer.disconnect()
   }, [pathname])
 
-  // Bloquea el scroll con el menú móvil abierto
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : ""
     return () => {
@@ -58,101 +56,61 @@ export function Header() {
     }
   }, [mobileOpen])
 
-  const solid = scrolled || mobileOpen
-
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        mobileOpen
-          ? "border-b border-slate-200 bg-white"
-          : solid
-            ? "border-b border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent"
+        "fixed inset-x-0 top-0 z-50 border-b bg-surface-raised/95 backdrop-blur transition-colors",
+        scrolled || mobileOpen ? "border-line" : "border-transparent"
       )}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className={cn("flex items-center justify-between transition-all duration-300", solid ? "h-16" : "h-20")}>
-          <Link href="/" className="flex items-center" aria-label="AOS — Inicio" onClick={() => setMobileOpen(false)}>
-            <Image
-              src="/images/aoslogoo.png"
-              alt="AOS"
-              width={110}
-              height={36}
-              priority
-              className={cn("h-8 w-auto transition-all duration-300", !solid && "brightness-0 invert")}
-            />
-          </Link>
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
+        <Link href="/" aria-label="Kodeia — Inicio" onClick={() => setMobileOpen(false)} className="rounded-lg">
+          <Logo size={34} />
+        </Link>
 
-          {/* Escritorio */}
-          <nav
-            className={cn(
-              "hidden items-center gap-1 rounded-full p-1 lg:flex",
-              solid ? "bg-slate-100/80" : "border border-white/10 bg-white/5 backdrop-blur"
-            )}
-            aria-label="Principal"
-          >
-            {navLinks.map((link) => {
-              const isActive = active === link.id
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                    solid
-                      ? isActive
-                        ? "bg-white text-slate-900 shadow-sm"
-                        : "text-slate-600 hover:text-slate-900"
-                      : isActive
-                        ? "bg-white/15 text-white"
-                        : "text-slate-200 hover:bg-white/10 hover:text-white"
-                  )}
-                >
-                  {link.label}
-                  {link.badge && <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden />}
-                </Link>
-              )
-            })}
-          </nav>
-
-          <div className="hidden items-center gap-3 lg:flex">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
+          {navLinks.map((link) => (
             <Link
-              href="/#contacto"
+              key={link.href}
+              href={link.href}
+              aria-current={active === link.id ? "true" : undefined}
               className={cn(
-                "text-sm font-medium transition-colors",
-                solid ? "text-slate-600 hover:text-slate-900" : "text-slate-200 hover:text-white"
+                "relative rounded-lg px-4 py-2.5 text-small font-semibold transition-colors",
+                active === link.id ? "text-ink-strong" : "text-ink-muted hover:text-ink-strong"
               )}
             >
-              Contacto
+              {link.label}
+              {active === link.id && (
+                <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-brand" aria-hidden />
+              )}
             </Link>
-            <Button asChild className="h-10 gap-2 rounded-full bg-cyan-500 px-5 font-semibold text-white hover:bg-cyan-600">
-              <Link href="/#contacto">
-                Solicitar cotización
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
+          ))}
+        </nav>
 
-          {/* Móvil */}
-          <button
-            type="button"
-            className={cn(
-              "rounded-xl p-2 transition-colors lg:hidden",
-              solid ? "text-slate-800 hover:bg-slate-100" : "text-white hover:bg-white/10"
-            )}
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+        <div className="hidden lg:block">
+          {/* Botón secundario: el principal de cada pantalla está en su contenido */}
+          <Button asChild variant="outline">
+            <Link href="/#contacto">
+              Hablemos
+              <ArrowRight />
+            </Link>
+          </Button>
         </div>
+
+        <button
+          type="button"
+          className="flex size-11 items-center justify-center rounded-lg text-ink-strong hover:bg-brand-soft lg:hidden"
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
       </div>
 
       {mobileOpen && (
-        <div className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col px-4 py-6 sm:px-6" aria-label="Menú móvil">
+        <div className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-surface-raised lg:hidden">
+          <nav className="mx-auto flex max-w-6xl flex-col px-5 py-6" aria-label="Menú móvil">
             {[{ href: "/", id: "inicio", label: "Inicio" }, ...navLinks, { href: "/#contacto", id: "contacto", label: "Contacto" }].map(
               (link) => (
                 <Link
@@ -160,18 +118,18 @@ export function Header() {
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "flex items-center justify-between rounded-2xl px-4 py-4 text-lg font-semibold transition-colors",
-                    active === link.id ? "bg-slate-100 text-slate-900" : "text-slate-700 hover:bg-slate-50"
+                    "flex min-h-12 items-center justify-between rounded-lg px-4 text-h3 font-display font-bold",
+                    active === link.id ? "bg-brand-soft text-ink-strong" : "text-ink-strong hover:bg-surface"
                   )}
                 >
                   {link.label}
-                  <ArrowRight className="h-5 w-5 text-slate-300" />
+                  <ArrowRight className="size-5 text-ink-muted" />
                 </Link>
               )
             )}
-            <Button asChild className="mt-6 h-12 rounded-2xl bg-cyan-500 text-base font-semibold text-white hover:bg-cyan-600">
+            <Button asChild size="lg" className="mt-6">
               <Link href="/#contacto" onClick={() => setMobileOpen(false)}>
-                Solicitar cotización
+                Cuéntame tu proyecto
               </Link>
             </Button>
           </nav>

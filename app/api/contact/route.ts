@@ -19,6 +19,8 @@ export async function POST(request: NextRequest) {
     const nombre = safeText(body.nombre, 100)
     const email = safeText(body.email, 160)
     const mensaje = safeText(body.mensaje, 4000)
+    const SERVICIOS = ["Página web", "Automatización de procesos", "Software a medida", "Rutek", "Otro"]
+    const servicio = SERVICIOS.includes(body.servicio) ? body.servicio : ""
 
     if (!nombre || !email || !mensaje) {
       return NextResponse.json({ error: "Todos los campos son requeridos" }, { status: 400 })
@@ -41,15 +43,15 @@ export async function POST(request: NextRequest) {
         )
       }
       await sql(
-        "INSERT INTO contact_messages (id, nombre, email, mensaje, ip) VALUES ($1, $2, $3, $4, $5)",
-        [crypto.randomUUID(), nombre, email, mensaje, ip]
+        "INSERT INTO contact_messages (id, nombre, email, mensaje, ip, servicio) VALUES ($1, $2, $3, $4, $5, $6)",
+        [crypto.randomUUID(), nombre, email, mensaje, ip, servicio]
       )
       await logActivity("mensaje_recibido", `${nombre} <${email}>`)
     } else {
       console.log("Contact form submission (sin base de datos):", { nombre, email })
     }
 
-    await sendEmailNotification(nombre, email, mensaje)
+    await sendEmailNotification(nombre, email, mensaje, servicio)
 
     return NextResponse.json({ success: true, message: "Mensaje enviado correctamente" })
   } catch (error) {

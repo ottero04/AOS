@@ -17,7 +17,7 @@ type Params = { params: Promise<{ id: string }> }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params
   const project = await getPublishedProjectById(id)
-  if (!project) return { title: "Proyecto no encontrado" }
+  if (!project) return { title: "Trabajo no encontrado" }
   return { title: project.title, description: project.shortDescription }
 }
 
@@ -31,77 +31,79 @@ export default async function ProyectoPage({ params }: Params) {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex-1">
-        <section className="relative overflow-hidden bg-slate-950 pb-14 pt-36">
-          <div className="pointer-events-none absolute -top-32 right-1/4 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl" />
-          <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <Link href="/proyectos" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white">
-              <ArrowLeft className="h-4 w-4" />
-              Todos los proyectos
+      <main className="flex-1 bg-surface pt-18">
+        <section className="border-b border-line bg-surface-raised py-14">
+          <div className="mx-auto max-w-4xl px-5 sm:px-8">
+            <Link href="/proyectos" className="inline-flex min-h-11 items-center gap-2 text-small font-semibold text-ink-muted hover:text-ink-strong">
+              <ArrowLeft className="size-4" />
+              Todos los trabajos
             </Link>
             {project.tags && project.tags.length > 0 && (
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {project.tags.map((t) => (
-                  <span key={t} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-slate-200">
+                  <span key={t} className="rounded-sm bg-brand-soft px-2.5 py-1 text-label font-semibold text-brand-strong">
                     {t}
                   </span>
                 ))}
               </div>
             )}
-            <h1 className="mt-4 text-4xl font-extrabold text-white sm:text-5xl">{project.title}</h1>
-            {project.shortDescription && <p className="mt-4 max-w-3xl text-lg text-slate-300">{project.shortDescription}</p>}
+            <h1 className="mt-4 text-[2.25rem] leading-[2.75rem] sm:text-h1 sm:leading-[3.125rem]">{project.title}</h1>
+            {project.shortDescription && <p className="mt-4 max-w-3xl text-body-lg text-ink">{project.shortDescription}</p>}
             {isSafeHttpUrl(project.liveUrl) && (
-              <Button asChild size="lg" className="mt-8 h-12 gap-2 bg-cyan-400 font-semibold text-slate-950 hover:bg-cyan-300">
+              <Button asChild size="lg" className="mt-8">
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                   Visitar el sitio
-                  <ExternalLink className="h-4 w-4" />
+                  <ExternalLink />
                 </a>
               </Button>
             )}
           </div>
         </section>
 
-        <section className="bg-white py-14">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <section className="py-14">
+          <div className="mx-auto max-w-4xl px-5 sm:px-8">
             {project.mainImage && (
-              <div className="relative -mt-24 aspect-[16/9] overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-2xl">
-                <Image src={project.mainImage} alt={project.title} fill priority sizes="(min-width: 1024px) 960px, 100vw" className="object-cover" />
+              <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-line bg-surface-raised">
+                <Image src={project.mainImage} alt={project.title} fill priority sizes="(min-width: 1024px) 896px, 100vw" className="object-cover" />
               </div>
             )}
 
             {project.longDescription && (
-              <div className="mx-auto mt-14 max-w-3xl">
-                <h2 className="text-2xl font-bold text-slate-900">Sobre el proyecto</h2>
-                <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-slate-600">{project.longDescription}</p>
+              <div className="mt-12">
+                <h2 className="text-h2">Sobre el proyecto</h2>
+                <p className="mt-4 whitespace-pre-line text-body-lg text-ink">{project.longDescription}</p>
               </div>
             )}
 
             {gallery.length > 0 && (
-              <div className="mt-14">
-                <h2 className="text-2xl font-bold text-slate-900">Galería</h2>
+              <div className="mt-12">
+                <h2 className="text-h2">Galería</h2>
                 <div className="mt-6 grid gap-5 sm:grid-cols-2">
                   {gallery.map((src, i) => (
-                    <div key={src + i} className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-                      <Image src={src} alt={`${project.title} — imagen ${i + 1}`} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+                    <div key={src + i} className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-surface-raised">
+                      <Image src={src} alt={`${project.title} — imagen ${i + 1}`} fill sizes="(min-width: 640px) 448px, 100vw" className="object-cover" />
                     </div>
                   ))}
                 </div>
               </div>
             )}
 
-            <div className="mt-16 flex flex-col items-center gap-4 rounded-3xl bg-gradient-to-br from-blue-600 to-cyan-500 p-10 text-center text-white">
-              <h2 className="text-2xl font-bold sm:text-3xl">¿Quieres algo así para tu empresa?</h2>
-              <p className="max-w-xl text-blue-50">Cuéntanos tu idea y te proponemos la mejor forma de construirla.</p>
-              <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="lg" className="h-12 gap-2 bg-white text-blue-700 hover:bg-blue-50">
-                  <a href={whatsappUrl(content)} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="h-5 w-5" />
-                    Escribir por WhatsApp
-                  </a>
+            <div className="mt-16 rounded-xl bg-ink-strong p-8 text-center sm:p-10">
+              <h2 className="text-h2 text-[#F3F6FB]">¿Quieres algo así para tu negocio?</h2>
+              <p className="mx-auto mt-3 max-w-xl text-[#D5DDEA]">Cuéntame tu idea y te propongo la mejor forma de construirla.</p>
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <Button asChild size="lg" className="bg-[#F3F6FB] text-ink-strong hover:bg-white">
+                  <Link href="/#contacto">Cuéntame tu proyecto</Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="h-12 border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white">
-                  <Link href="/#contacto">Enviar un mensaje</Link>
-                </Button>
+                <a
+                  href={whatsappUrl(content)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-4 font-semibold text-[#F3F6FB] hover:text-white hover:underline"
+                >
+                  <MessageCircle className="size-5" />
+                  Escribir por WhatsApp
+                </a>
               </div>
             </div>
           </div>

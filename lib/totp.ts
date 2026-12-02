@@ -77,7 +77,7 @@ export function verifyTotp(secretBase32: string, code: string, lastUsedCounter =
   return null
 }
 
-export function totpUri(secretBase32: string, account: string, issuer = "AOS Admin"): string {
+export function totpUri(secretBase32: string, account: string, issuer = "Kodeia Admin"): string {
   const label = encodeURIComponent(`${issuer}:${account}`)
   return `otpauth://totp/${label}?secret=${secretBase32}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`
 }

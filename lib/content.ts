@@ -1,6 +1,6 @@
-import { getSetting, hasDb } from "./db"
+import { getSetting, setSetting, hasDb } from "./db"
 
-// Textos y datos editables desde Configuración → Contenido del sitio.
+// Textos y datos editables desde el panel → Configuración → Contenido del sitio.
 // Si la base de datos no responde, la página usa estos valores por defecto.
 export interface SiteContent {
   heroTitle: string
@@ -10,6 +10,7 @@ export interface SiteContent {
   whatsappMessage: string
   email: string
   location: string
+  aboutPhotoUrl: string
   facebookUrl: string
   instagramUrl: string
   tiktokUrl: string
@@ -17,25 +18,59 @@ export interface SiteContent {
 }
 
 export const DEFAULT_CONTENT: SiteContent = {
-  heroTitle: "Software y automatización",
-  heroHighlight: "que hacen crecer tu empresa",
+  heroTitle: "Menos trabajo repetitivo,",
+  heroHighlight: "más tiempo para tu negocio.",
   heroSubtitle:
-    "Diseñamos plataformas web y flujos automáticos que eliminan el trabajo repetitivo: documentos, informes y procesos que se ejecutan solos, con seguridad de nivel empresarial.",
+    "Páginas web, automatización de procesos y software a medida para empresas del Cauca y de toda Colombia. Te explico todo claro y sin tecnicismos.",
   whatsappNumber: "573177300185",
-  whatsappMessage: "Hola, estoy interesado en crear una página web y quisiera recibir una cotización",
-  email: "contactanos@aotesoft.com",
-  location: "Colombia",
+  whatsappMessage: "Hola, vi la página de Kodeia y quiero hablar sobre un proyecto.",
+  email: "aosoftware.contacto@gmail.com",
+  location: "Cauca, Colombia",
+  aboutPhotoUrl: "",
   facebookUrl: "",
   instagramUrl: "",
   tiktokUrl: "",
   xUrl: "",
 }
 
+// Textos de la marca anterior que se reemplazan una sola vez por los de Kodeia
+const OLD_BRAND = /\bAOS\b|AOteSoft|AOS Flow/i
+const REBRAND_FIELDS: (keyof SiteContent)[] = ["heroTitle", "heroHighlight", "heroSubtitle", "whatsappMessage"]
+const OLD_DEFAULTS = new Set([
+  "Software y automatización",
+  "que hacen crecer tu empresa",
+  "Soluciones Tecnologicas",
+  "para tu Negocio",
+  "Hola, estoy interesado en crear una página web y quisiera recibir una cotización",
+])
+
+let rebrandChecked = false
+
+async function rebrandSavedContent(saved: Partial<SiteContent>): Promise<Partial<SiteContent>> {
+  if (rebrandChecked) return saved
+  rebrandChecked = true
+  const done = await getSetting<{ at: string }>("kodeia_rebrand")
+  if (done) return saved
+  const next = { ...saved }
+  let changed = false
+  for (const f of REBRAND_FIELDS) {
+    const v = next[f]
+    if (typeof v === "string" && (OLD_BRAND.test(v) || OLD_DEFAULTS.has(v.trim()) || v.startsWith("Diseñamos plataformas web y flujos"))) {
+      next[f] = DEFAULT_CONTENT[f]
+      changed = true
+    }
+  }
+  if (changed) await setSetting("site_content", next)
+  await setSetting("kodeia_rebrand", { at: new Date().toISOString(), changed })
+  return next
+}
+
 export async function getSiteContent(): Promise<SiteContent> {
   if (!hasDb()) return DEFAULT_CONTENT
   try {
-    const saved = await getSetting<Partial<SiteContent>>("site_content")
-    return { ...DEFAULT_CONTENT, ...(saved ?? {}) }
+    let saved = (await getSetting<Partial<SiteContent>>("site_content")) ?? {}
+    saved = await rebrandSavedContent(saved)
+    return { ...DEFAULT_CONTENT, ...saved }
   } catch (e) {
     console.error("site content error", e)
     return DEFAULT_CONTENT
@@ -47,59 +82,49 @@ export function whatsappUrl(content: SiteContent, message?: string): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(message ?? content.whatsappMessage)}`
 }
 
-export interface PublicAutomation {
-  id: string
-  title: string
-  summary: string
-  category: string
-  reportsCount: number
-}
-
 export const CATEGORY_LABELS: Record<string, string> = {
-  correo: "Correo y adjuntos",
+  correo: "Correo y documentos",
   informes: "Informes",
   documentos: "Documentos",
-  notificaciones: "Notificaciones",
-  otro: "Otro",
+  notificaciones: "Notificaciones y recordatorios",
+  otro: "Automatización",
 }
 
-export interface SiteStats {
-  reports: number
-  activeAutomations: number
+// ---------------- Casos de éxito ----------------
+// Salen del panel → Automatizaciones. Solo se publican los que tienen
+// "Mostrar como caso" + "Tengo permiso del cliente" y al menos el problema.
+
+export interface SuccessCase {
+  id: string
+  title: string
+  client: string
+  category: string
+  problem: string
+  solution: string
+  result: string
 }
 
-export async function getSiteStats(): Promise<SiteStats> {
-  if (!hasDb()) return { reports: 0, activeAutomations: 0 }
-  try {
-    const { sql } = await import("./db")
-    const rows = await sql<{ reports: string; active: string }>(
-      `SELECT COALESCE(SUM(reports_count),0) AS reports,
-              COUNT(*) FILTER (WHERE status = 'activa') AS active FROM automations`
-    )
-    return { reports: Number(rows[0]?.reports ?? 0), activeAutomations: Number(rows[0]?.active ?? 0) }
-  } catch {
-    return { reports: 0, activeAutomations: 0 }
-  }
-}
-
-export async function getPublicAutomations(): Promise<PublicAutomation[]> {
+export async function getSuccessCases(): Promise<SuccessCase[]> {
   if (!hasDb()) return []
   try {
     const { sql } = await import("./db")
     const rows = await sql<any>(
-      `SELECT id, public_title, public_summary, category, reports_count
-       FROM automations WHERE is_public = true AND public_title <> ''
+      `SELECT id, public_title, case_client, category, case_problem, case_solution, case_result
+       FROM automations
+       WHERE is_public = true AND client_permission = true AND public_title <> '' AND case_problem <> ''
        ORDER BY updated_at DESC LIMIT 6`
     )
     return rows.map((r) => ({
       id: r.id,
       title: r.public_title,
-      summary: r.public_summary,
+      client: r.case_client,
       category: r.category,
-      reportsCount: Number(r.reports_count) || 0,
+      problem: r.case_problem,
+      solution: r.case_solution,
+      result: r.case_result,
     }))
   } catch (e) {
-    console.error("public automations error", e)
+    console.error("success cases error", e)
     return []
   }
 }

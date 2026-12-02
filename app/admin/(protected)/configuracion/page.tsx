@@ -49,7 +49,7 @@ const REASONS: Record<string, string> = {
 function Check({ ok, label, help }: { ok: boolean; label: string; help: string }) {
   return (
     <li className="flex gap-3">
-      {ok ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" /> : <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />}
+      {ok ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" /> : <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-ambar" />}
       <div>
         <p className="text-sm font-medium text-foreground">{label}</p>
         {!ok && <p className="text-sm text-muted-foreground">{help}</p>}
@@ -100,7 +100,7 @@ function SecurityTab() {
   if (!info) {
     return error ? <p className="text-sm text-destructive">{error}</p> : (
       <div className="flex h-40 items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-secondary border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand border-t-transparent" />
       </div>
     )
   }
@@ -108,14 +108,14 @@ function SecurityTab() {
   return (
     <div className="space-y-6">
       {info.resetFlagActive && (
-        <div className="rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">
+        <div className="rounded-xl border border-[#F2C8C4] bg-[#FDF1F0] p-4 text-sm text-danger">
           La variable <code>ADMIN_RESET_2FA</code> está activa en Vercel: la verificación en dos pasos está desactivada.
           Bórrala de Vercel y vuelve a desplegar en cuanto recuperes el acceso.
         </div>
       )}
 
       {/* Estado general */}
-      <div className="rounded-3xl border border-border bg-card p-6">
+      <div className="rounded-xl border border-border bg-card p-6">
         <h2 className="text-lg font-semibold text-foreground">Estado de seguridad</h2>
         <ul className="mt-4 space-y-3">
           <Check ok={info.hasDb} label="Base de datos conectada" help="Conéctala en Vercel → Storage para activar sesiones revocables, registro de accesos y 2FA." />
@@ -126,10 +126,10 @@ function SecurityTab() {
       </div>
 
       {/* 2FA */}
-      <div className="rounded-3xl border border-border bg-card p-6">
+      <div className="rounded-xl border border-border bg-card p-6">
         <div className="flex items-start gap-4">
-          <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${info.twoFactorEnabled ? "bg-emerald-100" : "bg-amber-100"}`}>
-            {info.twoFactorEnabled ? <ShieldCheck className="h-6 w-6 text-emerald-600" /> : <ShieldAlert className="h-6 w-6 text-amber-600" />}
+          <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${info.twoFactorEnabled ? "bg-[#E3F4EC]" : "bg-[#FDF3E3]"}`}>
+            {info.twoFactorEnabled ? <ShieldCheck className="h-6 w-6 text-success" /> : <ShieldAlert className="h-6 w-6 text-[#7A4B0B]" />}
           </div>
           <div className="flex-1">
             <h2 className="text-lg font-semibold text-foreground">Verificación en dos pasos (2FA)</h2>
@@ -143,7 +143,7 @@ function SecurityTab() {
 
         {!info.twoFactorEnabled && !setup && (
           <Button
-            className="mt-5 gap-2 bg-secondary text-secondary-foreground hover:bg-secondary/90"
+            className="mt-5 gap-2"
             disabled={busy || !info.hasDb}
             onClick={async () => {
               const d = await act({ action: "start2fa" })
@@ -156,7 +156,7 @@ function SecurityTab() {
         )}
 
         {setup && (
-          <div className="mt-6 grid gap-6 rounded-2xl bg-muted/40 p-5 sm:grid-cols-[auto_1fr]">
+          <div className="mt-6 grid gap-6 rounded-xl bg-muted/40 p-5 sm:grid-cols-[auto_1fr]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={setup.qr} alt="Código QR para tu app autenticadora" className="h-44 w-44 rounded-xl bg-white p-2" />
             <div className="space-y-3 text-sm">
@@ -177,7 +177,7 @@ function SecurityTab() {
                 />
                 <Button
                   disabled={busy || code.length !== 6}
-                  className="bg-secondary text-secondary-foreground hover:bg-secondary/90"
+                  className=""
                   onClick={async () => {
                     const d = await act({ action: "confirm2fa", code })
                     if (d) {
@@ -223,12 +223,12 @@ function SecurityTab() {
           </div>
         )}
 
-        {msg && <p className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{msg}</p>}
-        {error && <p className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+        {msg && <p className="mt-4 rounded-lg border border-[#BFE3D2] bg-[#E3F4EC] p-3 text-sm text-success">{msg}</p>}
+        {error && <p className="mt-4 rounded-lg border border-[#F2C8C4] bg-[#FDF1F0] p-3 text-sm text-danger">{error}</p>}
       </div>
 
       {/* Sesiones */}
-      <div className="rounded-3xl border border-border bg-card p-6">
+      <div className="rounded-xl border border-border bg-card p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold text-foreground">Sesiones abiertas</h2>
@@ -255,7 +255,7 @@ function SecurityTab() {
               <div className="min-w-0 flex-1 text-sm">
                 <p className="font-medium text-foreground">
                   {device(s.user_agent)}{" "}
-                  {s.current && <span className="ml-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-700">Esta sesión</span>}
+                  {s.current && <span className="ml-1 rounded-full bg-[#E3F4EC] px-2 py-0.5 text-xs text-success">Esta sesión</span>}
                 </p>
                 <p className="text-muted-foreground">IP {s.ip} · activa {fmt(s.last_seen_at)}</p>
               </div>
@@ -280,7 +280,7 @@ function SecurityTab() {
       </div>
 
       {/* Registro de accesos */}
-      <div className="rounded-3xl border border-border bg-card p-6">
+      <div className="rounded-xl border border-border bg-card p-6">
         <h2 className="text-lg font-semibold text-foreground">Registro de inicios de sesión</h2>
         <p className="text-sm text-muted-foreground">
           Últimos 30 intentos{typeof info.failed24h === "number" ? ` · ${info.failed24h} fallidos en 24 h` : ""}. Tras 5 fallos seguidos, esa IP queda bloqueada 15 minutos.
@@ -300,7 +300,7 @@ function SecurityTab() {
               {info.attempts.map((a) => (
                 <tr key={a.id}>
                   <td className="py-2 pr-4">
-                    <span className={`inline-flex items-center gap-1 ${a.success ? "text-emerald-700" : "text-red-600"}`}>
+                    <span className={`inline-flex items-center gap-1 ${a.success ? "text-success" : "text-danger"}`}>
                       {a.success ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
                       {REASONS[a.reason] ?? a.reason}
                     </span>
@@ -325,8 +325,8 @@ function SecurityTab() {
 }
 
 const FIELDS: { key: string; label: string; textarea?: boolean; placeholder?: string; group: string }[] = [
-  { key: "heroTitle", label: "Título principal", group: "Portada" },
-  { key: "heroHighlight", label: "Título destacado (en color)", group: "Portada" },
+  { key: "heroTitle", label: "Frase principal (primera línea)", group: "Portada" },
+  { key: "heroHighlight", label: "Frase principal (segunda línea, en azul)", group: "Portada" },
   { key: "heroSubtitle", label: "Descripción", textarea: true, group: "Portada" },
   { key: "whatsappNumber", label: "WhatsApp (con indicativo, ej. 573001234567)", group: "Contacto" },
   { key: "whatsappMessage", label: "Mensaje inicial de WhatsApp", textarea: true, group: "Contacto" },
@@ -344,6 +344,7 @@ function ContentTab() {
   const [notifyEmail, setNotifyEmail] = useState("")
   const [hasResend, setHasResend] = useState(false)
   const [testMsg, setTestMsg] = useState("")
+  const [photoUploading, setPhotoUploading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState("")
   const [error, setError] = useState("")
@@ -383,7 +384,7 @@ function ContentTab() {
   if (!content) {
     return (
       <div className="flex h-40 items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-secondary border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand border-t-transparent" />
       </div>
     )
   }
@@ -393,14 +394,14 @@ function ContentTab() {
   return (
     <div className="space-y-6">
       {!hasDb && (
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="rounded-xl border border-[#F5D9A8] bg-[#FDF3E3] p-4 text-sm text-[#7A4B0B]">
           Conecta la base de datos para poder guardar cambios.
         </div>
       )}
-      <div className="rounded-3xl border border-border bg-card p-6">
+      <div className="rounded-xl border border-border bg-card p-6">
         <h2 className="text-lg font-semibold text-foreground">Notificaciones por correo</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Cada mensaje del formulario de contacto llega a este correo con el asunto <code>[AOS Web]</code>. No se muestra en la página.
+          Cada mensaje del formulario de contacto llega a este correo con el asunto <code>[Kodeia Web]</code>. No se muestra en la página.
         </p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex-1">
@@ -422,14 +423,65 @@ function ContentTab() {
           </Button>
         </div>
         {!hasResend && (
-          <p className="mt-3 text-sm text-amber-700">Para activar el envío falta agregar <code>RESEND_API_KEY</code> en Vercel.</p>
+          <p className="mt-3 text-sm text-[#7A4B0B]">Para activar el envío falta agregar <code>RESEND_API_KEY</code> en Vercel.</p>
         )}
         {testMsg && <p className="mt-3 text-sm text-muted-foreground">{testMsg}</p>}
         <p className="mt-3 text-xs text-muted-foreground">Guarda los cambios antes de enviar la prueba.</p>
       </div>
 
+      <div className="rounded-xl border border-border bg-card p-6">
+        <h2 className="text-lg font-semibold text-foreground">Foto de "Sobre mí"</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Una foto tuya, vertical y con buena luz. Mientras no haya foto se muestran tus iniciales.</p>
+        <div className="mt-4 flex items-center gap-5">
+          <div className="relative h-28 w-24 overflow-hidden rounded-xl border border-border bg-brand-soft">
+            {content.aboutPhotoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={content.aboutPhotoUrl} alt="Foto actual" className="h-full w-full object-cover" />
+            ) : (
+              <span className="flex h-full items-center justify-center font-display text-2xl font-extrabold text-brand-strong">RO</span>
+            )}
+          </div>
+          <div className="flex flex-col gap-2">
+            <label className="inline-flex h-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface-raised px-5 text-sm font-semibold text-ink-strong hover:border-brand hover:text-brand">
+              {photoUploading ? "Subiendo..." : content.aboutPhotoUrl ? "Cambiar foto" : "Subir foto"}
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="hidden"
+                disabled={photoUploading}
+                onChange={async (e) => {
+                  const file = e.target.files?.[0]
+                  e.target.value = ""
+                  if (!file) return
+                  setPhotoUploading(true)
+                  setError("")
+                  try {
+                    const fd = new FormData()
+                    fd.append("file", file)
+                    const r = await fetch("/api/upload", { method: "POST", body: fd })
+                    const d = await r.json().catch(() => ({}))
+                    if (!r.ok) throw new Error(d.error || "No se pudo subir la foto")
+                    setContent({ ...content, aboutPhotoUrl: d.url })
+                    setMsg("Foto lista. Dale Guardar cambios para publicarla.")
+                  } catch (err: any) {
+                    setError(err.message)
+                  } finally {
+                    setPhotoUploading(false)
+                  }
+                }}
+              />
+            </label>
+            {content.aboutPhotoUrl && (
+              <button type="button" className="text-left text-sm text-muted-foreground hover:text-destructive" onClick={() => setContent({ ...content, aboutPhotoUrl: "" })}>
+                Quitar foto
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
       {groups.map((g) => (
-        <div key={g} className="rounded-3xl border border-border bg-card p-6">
+        <div key={g} className="rounded-xl border border-border bg-card p-6">
           <h2 className="mb-4 text-lg font-semibold text-foreground">{g}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {FIELDS.filter((f) => f.group === g).map((f) => (
@@ -449,11 +501,11 @@ function ContentTab() {
         </div>
       ))}
       <div className="flex items-center gap-4">
-        <Button onClick={save} disabled={saving || !hasDb} className="gap-2 bg-secondary text-secondary-foreground hover:bg-secondary/90">
+        <Button onClick={save} disabled={saving || !hasDb} className="gap-2">
           <Save className="h-4 w-4" />
           {saving ? "Guardando..." : "Guardar cambios"}
         </Button>
-        {msg && <p className="text-sm text-emerald-700">{msg}</p>}
+        {msg && <p className="text-sm text-success">{msg}</p>}
         {error && <p className="text-sm text-destructive">{error}</p>}
       </div>
     </div>

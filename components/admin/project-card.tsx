@@ -43,7 +43,7 @@ export function ProjectCard({ project, onEdit, onDelete, onToggleStatus, onToggl
             onClick={() => onToggleFeatured(project.id, !project.featured)}
             title={project.featured ? "Quitar de destacados" : "Marcar como destacado"}
             className={`absolute left-2 top-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium shadow-sm transition-colors ${
-              project.featured ? "bg-amber-400 text-amber-950" : "bg-white/85 text-slate-600 hover:bg-white"
+              project.featured ? "bg-ambar text-ink-strong" : "bg-surface-raised/90 text-ink hover:bg-white"
             }`}
           >
             <Star className={`h-3.5 w-3.5 ${project.featured ? "fill-current" : ""}`} />
@@ -122,7 +122,7 @@ export function ProjectCard({ project, onEdit, onDelete, onToggleStatus, onToggl
               project.id, 
               project.status === "published" ? "draft" : "published"
             )}
-            className="bg-secondary text-secondary-foreground hover:bg-secondary/90"
+            className=""
           >
             {project.status === "published" ? "Despublicar" : "Publicar"}
           </Button>

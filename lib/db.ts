@@ -87,6 +87,13 @@ CREATE TABLE IF NOT EXISTS projects (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- Kodeia: campos de "Casos de éxito" y de contacto (se agregan sin tocar los datos existentes)
+ALTER TABLE automations ADD COLUMN IF NOT EXISTS case_client TEXT NOT NULL DEFAULT '';
+ALTER TABLE automations ADD COLUMN IF NOT EXISTS case_problem TEXT NOT NULL DEFAULT '';
+ALTER TABLE automations ADD COLUMN IF NOT EXISTS case_solution TEXT NOT NULL DEFAULT '';
+ALTER TABLE automations ADD COLUMN IF NOT EXISTS case_result TEXT NOT NULL DEFAULT '';
+ALTER TABLE automations ADD COLUMN IF NOT EXISTS client_permission BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS servicio TEXT NOT NULL DEFAULT '';
 CREATE TABLE IF NOT EXISTS activity_log (
   id BIGSERIAL PRIMARY KEY,
   action TEXT NOT NULL,

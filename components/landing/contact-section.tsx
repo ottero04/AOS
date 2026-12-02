@@ -8,18 +8,15 @@ import { Textarea } from "@/components/ui/textarea"
 import type { SiteContent } from "@/lib/content"
 import { SocialLinks, getSocialLinks } from "./social-links"
 
+export const SERVICE_OPTIONS = ["Página web", "Automatización de procesos", "Software a medida", "Rutek", "Otro"]
+
 export function ContactSection({ content }: { content: SiteContent }) {
-  const [formData, setFormData] = useState({ nombre: "", email: "", mensaje: "", website: "" })
+  const [formData, setFormData] = useState({ nombre: "", email: "", servicio: "", mensaje: "", website: "" })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState("")
 
   const whatsapp = `https://wa.me/${content.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(content.whatsappMessage)}`
-
-  const contactInfo = [
-    { icon: Mail, label: "Email", value: content.email, href: `mailto:${content.email}` },
-    ...(content.location ? [{ icon: MapPin, label: "Ubicación", value: content.location, href: "" }] : []),
-  ]
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -33,42 +30,44 @@ export function ContactSection({ content }: { content: SiteContent }) {
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
-        setError(data.error || "No se pudo enviar el mensaje. Intenta por WhatsApp.")
+        setError(data.error || "No se pudo enviar el mensaje. Escríbeme por WhatsApp.")
         return
       }
       setSubmitted(true)
-      setFormData({ nombre: "", email: "", mensaje: "", website: "" })
+      setFormData({ nombre: "", email: "", servicio: "", mensaje: "", website: "" })
     } catch {
-      setError("Error de conexión. Intenta de nuevo o escríbenos por WhatsApp.")
+      setError("Error de conexión. Intenta de nuevo o escríbeme por WhatsApp.")
     } finally {
       setIsSubmitting(false)
     }
   }
 
+  const label = "mb-2 block text-small font-semibold text-ink-strong"
+
   return (
-    <section id="contacto" className="py-20 lg:py-28 bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">Contacto</span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900">Hablemos de tu proyecto</h2>
-          <p className="mt-4 text-lg text-slate-600">Estamos listos para convertir tu idea en realidad.</p>
+    <section id="contacto" className="bg-surface py-20">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="max-w-2xl">
+          <p className="text-label font-semibold uppercase tracking-[0.08em] text-brand">Contacto</p>
+          <h2 className="mt-3 text-h2">Cuéntame qué necesitas</h2>
+          <p className="mt-4 text-body-lg text-ink">Te respondo con una propuesta clara, sin compromiso.</p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          <div className="bg-slate-50 rounded-2xl p-8">
+        <div className="mt-12 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <div className="rounded-xl border border-line bg-surface-raised p-6 sm:p-8">
             {submitted ? (
-              <div className="text-center py-12">
-                <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-                  <Send className="h-8 w-8 text-green-600" />
-                </div>
-                <h3 className="text-xl font-semibold text-slate-900">Mensaje enviado</h3>
-                <p className="mt-2 text-slate-600">Gracias por contactarnos. Te responderemos pronto.</p>
+              <div className="py-12 text-center" role="status">
+                <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-[#E3F4EC]">
+                  <Send className="size-6 text-success" aria-hidden />
+                </span>
+                <h3 className="mt-4 text-h3">Mensaje enviado</h3>
+                <p className="mt-2 text-ink">Gracias por escribir. Te respondo pronto.</p>
                 <Button variant="outline" className="mt-6" onClick={() => setSubmitted(false)}>
                   Enviar otro mensaje
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Campo trampa anti-spam: oculto para personas */}
                 <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                   <label>
@@ -81,97 +80,84 @@ export function ContactSection({ content }: { content: SiteContent }) {
                     />
                   </label>
                 </div>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Nombre</label>
-                    <Input
-                      placeholder="Tu nombre"
-                      value={formData.nombre}
-                      onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
-                      required
-                      maxLength={100}
-                      className="h-12 bg-white border-slate-200 focus:border-blue-500"
-                    />
+                    <label htmlFor="c-nombre" className={label}>Nombre</label>
+                    <Input id="c-nombre" placeholder="Tu nombre" autoComplete="name" value={formData.nombre}
+                      onChange={(e) => setFormData({ ...formData, nombre: e.target.value })} required maxLength={100} />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Email</label>
-                    <Input
-                      type="email"
-                      placeholder="tu@email.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      required
-                      maxLength={160}
-                      className="h-12 bg-white border-slate-200 focus:border-blue-500"
-                    />
+                    <label htmlFor="c-email" className={label}>Correo</label>
+                    <Input id="c-email" type="email" placeholder="tu@correo.com" autoComplete="email" value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })} required maxLength={160} />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Mensaje</label>
-                  <Textarea
-                    placeholder="Cuéntanos sobre tu proyecto..."
-                    value={formData.mensaje}
-                    onChange={(e) => setFormData({ ...formData, mensaje: e.target.value })}
-                    required
-                    maxLength={4000}
-                    rows={5}
-                    className="bg-white border-slate-200 focus:border-blue-500"
-                  />
+                  <label htmlFor="c-servicio" className={label}>¿Qué necesitas?</label>
+                  <select
+                    id="c-servicio"
+                    value={formData.servicio}
+                    onChange={(e) => setFormData({ ...formData, servicio: e.target.value })}
+                    className="h-11 w-full rounded-lg border border-line bg-surface-raised px-3 text-base text-ink focus-visible:border-brand md:text-sm"
+                  >
+                    <option value="">Elige una opción</option>
+                    {SERVICE_OPTIONS.map((o) => (
+                      <option key={o} value={o}>{o}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="c-mensaje" className={label}>Mensaje</label>
+                  <Textarea id="c-mensaje" placeholder="Cuéntame qué quieres lograr..." value={formData.mensaje}
+                    onChange={(e) => setFormData({ ...formData, mensaje: e.target.value })} required maxLength={4000} rows={5} className="min-h-36" />
                 </div>
                 {error && (
-                  <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>
+                  <p className="rounded-lg border border-[#F2C8C4] bg-[#FDF1F0] p-3 text-small text-danger" role="alert">{error}</p>
                 )}
-                <Button
-                  type="submit"
-                  className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white"
-                  disabled={isSubmitting}
-                >
+                <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                   {isSubmitting ? "Enviando..." : "Enviar mensaje"}
                 </Button>
               </form>
             )}
           </div>
 
-          <div className="flex flex-col justify-center">
-            <div className="bg-green-50 rounded-2xl p-6 mb-8 border border-green-200">
-              <h3 className="text-lg font-semibold text-slate-900 mb-2">Contacto rápido</h3>
-              <p className="text-slate-600 mb-4">Escríbenos por WhatsApp para una respuesta inmediata.</p>
-              <Button asChild className="w-full h-12 gap-2 bg-green-600 hover:bg-green-700 text-white">
+          <div className="flex flex-col gap-4">
+            <div className="rounded-xl border border-line bg-surface-raised p-6">
+              <p className="font-display text-h3 font-bold text-ink-strong">¿Prefieres WhatsApp?</p>
+              <p className="mt-2 text-small text-ink">Escríbeme y te respondo directamente.</p>
+              <Button asChild variant="outline" size="lg" className="mt-5 w-full">
                 <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="h-5 w-5" />
+                  <MessageCircle />
                   Escribir por WhatsApp
                 </a>
               </Button>
             </div>
 
-            <div className="space-y-4">
-              {contactInfo.map((info) => {
-                const inner = (
-                  <>
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100">
-                      <info.icon className="h-5 w-5 text-blue-600" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-slate-500">{info.label}</p>
-                      <p className="font-medium text-slate-900">{info.value}</p>
-                    </div>
-                  </>
-                )
-                return info.href ? (
-                  <a key={info.label} href={info.href} className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl hover:bg-slate-100 transition-colors">
-                    {inner}
-                  </a>
-                ) : (
-                  <div key={info.label} className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
-                    {inner}
-                  </div>
-                )
-              })}
-            </div>
+            <a href={`mailto:${content.email}`} className="flex min-h-11 items-center gap-4 rounded-xl border border-line bg-surface-raised p-5 hover:border-brand">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-brand-soft">
+                <Mail className="size-5 text-brand" aria-hidden />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-label text-ink-muted">Correo</span>
+                <span className="block truncate font-semibold text-ink-strong">{content.email}</span>
+              </span>
+            </a>
+
+            {content.location && (
+              <div className="flex items-center gap-4 rounded-xl border border-line bg-surface-raised p-5">
+                <span className="flex size-10 items-center justify-center rounded-lg bg-brand-soft">
+                  <MapPin className="size-5 text-brand" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-label text-ink-muted">Ubicación</span>
+                  <span className="block font-semibold text-ink-strong">{content.location}</span>
+                </span>
+              </div>
+            )}
 
             {getSocialLinks(content).length > 0 && (
-              <div className="mt-8">
-                <p className="mb-3 text-sm font-medium text-slate-500">Síguenos</p>
+              <div className="pt-2">
+                <p className="mb-3 text-small font-semibold text-ink-muted">Sígueme</p>
                 <SocialLinks content={content} variant="light" />
               </div>
             )}

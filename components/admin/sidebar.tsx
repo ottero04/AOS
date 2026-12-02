@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
+import { Logo } from "@/components/brand/logo"
 import { usePathname, useRouter } from "next/navigation"
 import { 
   LayoutDashboard, 
@@ -29,13 +29,13 @@ const navItems = [
     label: "Proyectos",
     href: "/admin/proyectos",
     icon: FolderKanban,
-    description: "Gestionar proyectos",
+    description: "Trabajos y destacados",
   },
   {
     label: "Automatizaciones",
     href: "/admin/automatizaciones",
     icon: Workflow,
-    description: "AOS Flow e informes",
+    description: "Informes y casos de éxito",
   },
   {
     label: "Mensajes",
@@ -44,7 +44,7 @@ const navItems = [
     description: "Formulario de contacto",
   },
   {
-    label: "Configuracion",
+    label: "Configuración",
     href: "/admin/configuracion",
     icon: Settings,
     description: "Ajustes del sistema",
@@ -67,22 +67,15 @@ export function AdminSidebar() {
       {/* Logo */}
       <div className="flex h-20 items-center border-b border-sidebar-border px-6">
         <Link href="/admin" className="flex items-center gap-3">
-          <Image
-            src="/images/aoslogoo.png"
-            alt="AOS Admin"
-            width={160}
-            height={50}
-            priority
-            className="brightness-0 invert"
-            style={{ width: 'auto', height: 'auto' }}
-          />
+          <Logo variant="dark" size={32} />
+          <span className="rounded-sm bg-sidebar-accent px-2 py-0.5 text-label font-semibold text-[#9AA8BE]">Admin</span>
         </Link>
       </div>
 
       {/* Navigation */}
       <nav className="flex-1 p-4">
         <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-sidebar-foreground/40">
-          Menu Principal
+          Menú principal
         </p>
         <div className="space-y-1">
           {navItems.map((item) => {
@@ -138,7 +131,7 @@ export function AdminSidebar() {
             <LogOut className="h-5 w-5" />
           </div>
           <div className="flex-1 text-left">
-            <p className="font-medium">Cerrar Sesion</p>
+            <p className="font-medium">Cerrar sesión</p>
             <p className="text-xs text-sidebar-foreground/50 group-hover:text-destructive/70">
               Salir del panel
             </p>

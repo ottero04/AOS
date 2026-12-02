@@ -40,8 +40,8 @@ export function SocialLinks({ content, variant = "dark" }: { content: SiteConten
           aria-label={label}
           className={
             variant === "dark"
-              ? "flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 text-slate-300 transition-all hover:-translate-y-0.5 hover:bg-cyan-500 hover:text-white"
-              : "flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-all hover:-translate-y-0.5 hover:border-cyan-300 hover:text-cyan-600"
+              ? "flex size-11 items-center justify-center rounded-lg border border-[#22304A] text-[#D5DDEA] transition-colors hover:border-[#6B8EFF] hover:text-white"
+              : "flex size-11 items-center justify-center rounded-lg border border-line bg-surface-raised text-ink transition-colors hover:border-brand hover:text-brand"
           }
         >
           <Icon className="h-5 w-5" />

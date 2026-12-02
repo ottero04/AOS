@@ -11,8 +11,8 @@ export async function POST(request: Request) {
   }
   const ok = await sendEmailNotification(
     "Prueba del panel",
-    "no-responder@aotesoft.com",
-    "Este es un correo de prueba. Si lo ves con la etiqueta AOS, el filtro de Gmail quedó bien configurado."
+    "no-responder@kodeia.co",
+    "Este es un correo de prueba. Si lo ves con la etiqueta de Kodeia, el filtro de Gmail quedó bien configurado."
   )
   if (!ok) return NextResponse.json({ error: "Resend rechazó el envío. Revisa la clave y el correo destino." }, { status: 502 })
   return NextResponse.json({ success: true })

@@ -8,6 +8,7 @@ interface Message {
   id: string
   nombre: string
   email: string
+  servicio?: string
   mensaje: string
   created_at: string
   read_at: string | null
@@ -77,7 +78,7 @@ export default function MensajesPage() {
             key={f}
             onClick={() => setFilter(f)}
             className={`rounded-lg px-4 py-1.5 text-sm font-medium transition-colors ${
-              filter === f ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:text-foreground"
+              filter === f ? "bg-brand text-white" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {f === "todos" ? "Todos" : `Sin leer (${unread})`}
@@ -85,29 +86,32 @@ export default function MensajesPage() {
         ))}
       </div>
 
-      {error && <div className="mb-6 rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">{error}</div>}
+      {error && <div className="mb-6 rounded-xl border border-[#F2C8C4] bg-[#FDF1F0] p-4 text-sm text-danger">{error}</div>}
 
       {loading ? (
         <div className="flex h-40 items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-secondary border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand border-t-transparent" />
         </div>
       ) : list.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-border bg-card p-12 text-center">
-          <Inbox className="mx-auto h-10 w-10 text-secondary" />
+        <div className="rounded-xl border border-dashed border-border bg-card p-12 text-center">
+          <Inbox className="mx-auto h-10 w-10 text-brand" />
           <p className="mt-4 font-medium text-foreground">No hay mensajes</p>
         </div>
       ) : (
-        <div className="divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">
+        <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
           {list.map((m) => (
             <div key={m.id}>
               <button
                 onClick={() => open(m)}
                 className="flex w-full items-center gap-4 px-6 py-4 text-left transition-colors hover:bg-muted/40"
               >
-                <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${m.read_at ? "bg-transparent" : "bg-secondary"}`} />
+                <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${m.read_at ? "bg-transparent" : "bg-brand"}`} />
                 <div className="min-w-0 flex-1">
                   <p className={`truncate ${m.read_at ? "text-foreground" : "font-semibold text-foreground"}`}>
                     {m.nombre} <span className="font-normal text-muted-foreground">· {m.email}</span>
+                    {m.servicio && (
+                      <span className="ml-2 rounded-sm bg-brand-soft px-2 py-0.5 align-middle text-xs font-semibold text-brand-strong">{m.servicio}</span>
+                    )}
                   </p>
                   <p className="truncate text-sm text-muted-foreground">{m.mensaje}</p>
                 </div>
@@ -118,10 +122,10 @@ export default function MensajesPage() {
               {selected === m.id && (
                 <div className="bg-muted/30 px-6 pb-6 pt-2">
                   {/* El texto se muestra como texto plano: React escapa cualquier código */}
-                  <p className="whitespace-pre-wrap rounded-2xl bg-background p-4 text-sm text-foreground">{m.mensaje}</p>
+                  <p className="whitespace-pre-wrap rounded-xl bg-background p-4 text-sm text-foreground">{m.mensaje}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <Button size="sm" asChild className="gap-1.5 bg-secondary text-secondary-foreground hover:bg-secondary/90">
-                      <a href={`mailto:${m.email}?subject=${encodeURIComponent("Re: tu mensaje a AOS")}`}>
+                    <Button size="sm" asChild className="gap-1.5">
+                      <a href={`mailto:${m.email}?subject=${encodeURIComponent("Re: tu mensaje a Kodeia")}`}>
                         <Reply className="h-4 w-4" />
                         Responder
                       </a>

@@ -33,6 +33,7 @@ export async function PUT(request: Request) {
     location: safeText(b.location, 80),
     facebookUrl: safeUrl(b.facebookUrl),
     instagramUrl: safeUrl(b.instagramUrl),
+    aboutPhotoUrl: safeUrl(b.aboutPhotoUrl),
     tiktokUrl: safeUrl(b.tiktokUrl),
     xUrl: safeUrl(b.xUrl),
   }
