@@ -1,28 +1,49 @@
 import { Header } from "@/components/landing/header"
 import { HeroSection } from "@/components/landing/hero-section"
-import { AboutSection } from "@/components/landing/about-section"
 import { ServicesSection } from "@/components/landing/services-section"
-import { AutomationSection } from "@/components/landing/automation-section"
-import { ProjectsSection } from "@/components/landing/projects-section"
+import { ProductsSection } from "@/components/landing/products-section"
+import { CasesSection } from "@/components/landing/cases-section"
+import { AboutSection } from "@/components/landing/about-section"
 import { ContactSection } from "@/components/landing/contact-section"
 import { Footer } from "@/components/landing/footer"
-import { getSiteContent, getPublicAutomations, getSiteStats } from "@/lib/content"
+import { getSiteContent, getSuccessCases } from "@/lib/content"
+import { getPublishedProjects } from "@/lib/projects"
+import { SITE } from "@/lib/site"
 
 // Se actualiza sola cada minuto (y al instante cuando guardas cambios en el panel)
 export const revalidate = 60
 
 export default async function HomePage() {
-  const [content, cases, stats] = await Promise.all([getSiteContent(), getPublicAutomations(), getSiteStats()])
+  const [content, cases, works] = await Promise.all([
+    getSiteContent(),
+    getSuccessCases(),
+    getPublishedProjects().catch(() => []),
+  ])
+
+  // Datos de empresa para Google
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: SITE.name,
+    description: "Páginas web, automatización de procesos y software a medida.",
+    url: SITE.url,
+    logo: `${SITE.url}/brand/kodeia-icono-1080.png`,
+    email: content.email,
+    founder: { "@type": "Person", name: SITE.founder },
+    areaServed: "CO",
+    address: { "@type": "PostalAddress", addressRegion: "Cauca", addressCountry: "CO" },
+  }
 
   return (
-    <div id="inicio" className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Header />
       <main className="flex-1">
-        <HeroSection content={content} stats={stats} />
-        <AboutSection />
+        <HeroSection content={content} />
         <ServicesSection />
-        <AutomationSection content={content} cases={cases} />
-        <ProjectsSection />
+        <ProductsSection content={content} />
+        <CasesSection cases={cases} hasWorks={works.length > 0} />
+        <AboutSection content={content} />
         <ContactSection content={content} />
       </main>
       <Footer content={content} />

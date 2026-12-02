@@ -38,6 +38,11 @@ interface Automation {
   isPublic: boolean
   publicTitle: string
   publicSummary: string
+  caseClient: string
+  caseProblem: string
+  caseSolution: string
+  caseResult: string
+  clientPermission: boolean
 }
 
 const EMPTY: Omit<Automation, "id" | "lastReportAt"> = {
@@ -51,12 +56,17 @@ const EMPTY: Omit<Automation, "id" | "lastReportAt"> = {
   isPublic: false,
   publicTitle: "",
   publicSummary: "",
+  caseClient: "",
+  caseProblem: "",
+  caseSolution: "",
+  caseResult: "",
+  clientPermission: false,
 }
 
 const STATUS: Record<string, { label: string; cls: string }> = {
-  activa: { label: "Activa", cls: "bg-emerald-100 text-emerald-700" },
-  pausada: { label: "Pausada", cls: "bg-amber-100 text-amber-700" },
-  en_desarrollo: { label: "En desarrollo", cls: "bg-blue-100 text-blue-700" },
+  activa: { label: "Activa", cls: "bg-[#E3F4EC] text-success" },
+  pausada: { label: "Pausada", cls: "bg-[#FDF3E3] text-[#7A4B0B]" },
+  en_desarrollo: { label: "En desarrollo", cls: "bg-brand-soft text-brand" },
 }
 
 const CATEGORIES: Record<string, string> = {
@@ -167,7 +177,7 @@ export default function AutomatizacionesPage() {
             {items.length} {items.length === 1 ? "flujo" : "flujos"} · {totalReports.toLocaleString("es-CO")} informes generados
           </p>
         </div>
-        <Button onClick={openNew} className="gap-2 bg-secondary text-secondary-foreground hover:bg-secondary/90">
+        <Button onClick={openNew} className="gap-2">
           <Plus className="h-4 w-4" />
           Nueva automatización
         </Button>
@@ -183,15 +193,15 @@ export default function AutomatizacionesPage() {
         />
       </div>
 
-      {error && <div className="mb-6 rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">{error}</div>}
+      {error && <div className="mb-6 rounded-xl border border-[#F2C8C4] bg-[#FDF1F0] p-4 text-sm text-danger">{error}</div>}
 
       {loading ? (
         <div className="flex h-40 items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-secondary border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand border-t-transparent" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-border bg-card p-12 text-center">
-          <Workflow className="mx-auto h-10 w-10 text-secondary" />
+        <div className="rounded-xl border border-dashed border-border bg-card p-12 text-center">
+          <Workflow className="mx-auto h-10 w-10 text-brand" />
           <p className="mt-4 font-medium text-foreground">
             {items.length === 0 ? "Registra tu primera automatización" : "Sin resultados"}
           </p>
@@ -202,7 +212,7 @@ export default function AutomatizacionesPage() {
       ) : (
         <div className="grid gap-5 lg:grid-cols-2">
           {filtered.map((a) => (
-            <div key={a.id} className="flex flex-col rounded-3xl border border-border bg-card p-6">
+            <div key={a.id} className="flex flex-col rounded-xl border border-border bg-card p-6">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h3 className="truncate text-lg font-semibold text-foreground">{a.title}</h3>
@@ -227,16 +237,16 @@ export default function AutomatizacionesPage() {
                 </div>
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
-                    a.isPublic ? "bg-cyan-100 text-cyan-800" : "bg-muted text-muted-foreground"
+                    a.isPublic && a.clientPermission ? "bg-brand-soft text-brand-strong" : a.isPublic ? "bg-[#FDF3E3] text-[#7A4B0B]" : "bg-muted text-muted-foreground"
                   }`}
                 >
-                  {a.isPublic ? <Globe className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
-                  {a.isPublic ? "Visible en AOS Flow" : "Privada"}
+                  {a.isPublic && a.clientPermission ? <Globe className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
+                  {a.isPublic && a.clientPermission ? "Caso publicado" : a.isPublic ? "Falta permiso del cliente" : "Privada"}
                 </span>
               </div>
 
               <div className="mt-5 flex flex-wrap gap-2 border-t border-border pt-4">
-                <Button size="sm" onClick={() => addReport(a)} className="gap-1.5 bg-secondary text-secondary-foreground hover:bg-secondary/90">
+                <Button size="sm" onClick={() => addReport(a)} className="gap-1.5">
                   <FilePlus2 className="h-4 w-4" />
                   Registrar informes
                 </Button>
@@ -308,28 +318,59 @@ export default function AutomatizacionesPage() {
               <Textarea rows={3} maxLength={3000} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Qué hace, filtros que usa, a quién se le entrega..." />
             </div>
 
-            <div className="rounded-2xl border border-cyan-200 bg-cyan-50/60 p-4">
+            <div className="rounded-xl border border-line bg-brand-soft/60 p-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm font-semibold">Mostrar como caso en la página</p>
-                  <p className="text-xs text-muted-foreground">Aparece en AOS Flow con el título y resumen públicos. Nunca se muestra el cliente.</p>
+                  <p className="text-sm font-semibold text-ink-strong">Publicar como caso de éxito</p>
+                  <p className="text-xs text-ink-muted">Aparece en la sección "Casos de éxito" de la página. El nombre del cliente nunca se muestra; tú decides cómo describirlo.</p>
                 </div>
                 <Switch checked={form.isPublic} onCheckedChange={(v) => setForm({ ...form, isPublic: v })} />
               </div>
               {form.isPublic && (
                 <div className="mt-4 space-y-3">
-                  <Input value={form.publicTitle} maxLength={120} onChange={(e) => setForm({ ...form, publicTitle: e.target.value })} placeholder="Título público, ej. Archivo automático de radicados para un despacho jurídico" />
-                  <Textarea rows={2} maxLength={400} value={form.publicSummary} onChange={(e) => setForm({ ...form, publicSummary: e.target.value })} placeholder="Resumen público sin datos del cliente" />
+                  <div>
+                    <label className="mb-1.5 block text-sm font-medium">Título público *</label>
+                    <Input value={form.publicTitle} maxLength={120} onChange={(e) => setForm({ ...form, publicTitle: e.target.value })} placeholder="Recordatorios de tecnomecánica por WhatsApp" />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-sm font-medium">Cómo describir al cliente</label>
+                    <Input value={form.caseClient} maxLength={120} onChange={(e) => setForm({ ...form, caseClient: e.target.value })} placeholder="Centro de diagnóstico automotor en el Cauca" />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-sm font-medium">Problema *</label>
+                    <Textarea rows={2} maxLength={600} value={form.caseProblem} onChange={(e) => setForm({ ...form, caseProblem: e.target.value })} placeholder="Qué pasaba antes: qué se hacía a mano, qué se perdía, cuánto tiempo costaba." />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-sm font-medium">Solución</label>
+                    <Textarea rows={2} maxLength={600} value={form.caseSolution} onChange={(e) => setForm({ ...form, caseSolution: e.target.value })} placeholder="Qué construiste, en palabras simples." />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-sm font-medium">Resultado</label>
+                    <Input value={form.caseResult} maxLength={300} onChange={(e) => setForm({ ...form, caseResult: e.target.value })} placeholder="Un dato real: horas ahorradas, clientes recuperados, documentos procesados." />
+                    <p className="mt-1 text-xs text-ink-muted">Solo datos reales que el cliente pueda confirmar.</p>
+                  </div>
+                  <label className="flex items-start gap-3 rounded-lg border border-line bg-surface-raised p-3">
+                    <input
+                      type="checkbox"
+                      className="mt-0.5 size-4 accent-[#2450E0]"
+                      checked={form.clientPermission}
+                      onChange={(e) => setForm({ ...form, clientPermission: e.target.checked })}
+                    />
+                    <span className="text-sm">
+                      <span className="font-semibold text-ink-strong">El cliente me dio permiso para publicarlo</span>
+                      <span className="block text-xs text-ink-muted">Sin esta casilla el caso no aparece en la página.</span>
+                    </span>
+                  </label>
                 </div>
               )}
             </div>
 
-            {formError && <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{formError}</p>}
+            {formError && <p className="rounded-lg border border-[#F2C8C4] bg-[#FDF1F0] p-3 text-sm text-danger">{formError}</p>}
           </div>
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>Cancelar</Button>
-            <Button onClick={save} disabled={saving || !form.title.trim()} className="bg-secondary text-secondary-foreground hover:bg-secondary/90">
+            <Button onClick={save} disabled={saving || !form.title.trim()} className="">
               {saving ? "Guardando..." : "Guardar"}
             </Button>
           </DialogFooter>

@@ -96,9 +96,9 @@ export default async function AdminDashboard() {
 
   const stats = [
     { label: "Proyectos publicados", value: `${d.projectsPublished}/${d.projectsTotal}`, icon: FolderKanban, href: "/admin/proyectos", tone: "bg-primary text-primary-foreground" },
-    { label: "Automatizaciones activas", value: `${d.automationsActive}/${d.automationsTotal}`, icon: Workflow, href: "/admin/automatizaciones", tone: "bg-secondary text-secondary-foreground" },
-    { label: "Informes generados", value: d.reportsTotal.toLocaleString("es-CO"), icon: FileText, href: "/admin/automatizaciones", tone: "bg-cyan-500 text-white" },
-    { label: "Mensajes sin leer", value: d.unreadMessages, icon: Inbox, href: "/admin/mensajes", tone: d.unreadMessages > 0 ? "bg-amber-500 text-white" : "bg-muted text-foreground" },
+    { label: "Automatizaciones activas", value: `${d.automationsActive}/${d.automationsTotal}`, icon: Workflow, href: "/admin/automatizaciones", tone: "bg-brand text-white" },
+    { label: "Informes generados", value: d.reportsTotal.toLocaleString("es-CO"), icon: FileText, href: "/admin/automatizaciones", tone: "bg-brand-soft0 text-white" },
+    { label: "Mensajes sin leer", value: d.unreadMessages, icon: Inbox, href: "/admin/mensajes", tone: d.unreadMessages > 0 ? "bg-ambar text-ink-strong" : "bg-muted text-foreground" },
   ]
 
   return (
@@ -109,12 +109,12 @@ export default async function AdminDashboard() {
       </div>
 
       {!hasDb() && (
-        <div className="mb-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="mb-6 rounded-xl border border-[#F5D9A8] bg-[#FDF3E3] p-4 text-sm text-[#7A4B0B]">
           La base de datos no está conectada. Conéctala desde Vercel → Storage para activar mensajes, automatizaciones y la seguridad avanzada.
         </div>
       )}
       {d.dbError && (
-        <div className="mb-6 rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">
+        <div className="mb-6 rounded-xl border border-[#F2C8C4] bg-[#FDF1F0] p-4 text-sm text-danger">
           No se pudo leer la base de datos en este momento. La página pública sigue funcionando.
         </div>
       )}
@@ -122,14 +122,14 @@ export default async function AdminDashboard() {
       {/* Seguridad */}
       <Link
         href="/admin/configuracion"
-        className={`mb-6 flex items-center gap-4 rounded-2xl border p-4 transition-colors ${
-          d.twoFactor ? "border-emerald-200 bg-emerald-50 hover:bg-emerald-100/70" : "border-amber-300 bg-amber-50 hover:bg-amber-100/70"
+        className={`mb-6 flex items-center gap-4 rounded-xl border p-4 transition-colors ${
+          d.twoFactor ? "border-[#BFE3D2] bg-[#E3F4EC] hover:bg-[#E3F4EC]" : "border-[#F5D9A8] bg-[#FDF3E3] hover:bg-[#FDF3E3]"
         }`}
       >
         {d.twoFactor ? (
-          <ShieldCheck className="h-6 w-6 shrink-0 text-emerald-600" />
+          <ShieldCheck className="h-6 w-6 shrink-0 text-success" />
         ) : (
-          <ShieldAlert className="h-6 w-6 shrink-0 text-amber-600" />
+          <ShieldAlert className="h-6 w-6 shrink-0 text-[#7A4B0B]" />
         )}
         <div className="flex-1 text-sm">
           <p className="font-semibold text-foreground">
@@ -149,7 +149,7 @@ export default async function AdminDashboard() {
           <Link
             key={s.label}
             href={s.href}
-            className="group rounded-3xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:shadow-lg"
+            className="group rounded-xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:shadow-lg"
           >
             <div className="flex items-start justify-between">
               <div>
@@ -165,22 +165,22 @@ export default async function AdminDashboard() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-5">
-        <div className="rounded-3xl border border-border bg-card p-6 lg:col-span-3">
+        <div className="rounded-xl border border-border bg-card p-6 lg:col-span-3">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-semibold text-foreground">Informes por automatización</h2>
               <p className="text-sm text-muted-foreground">Total generado por cada flujo</p>
             </div>
-            <Link href="/admin/automatizaciones" className="text-sm font-medium text-secondary hover:underline">
+            <Link href="/admin/automatizaciones" className="text-sm font-medium text-brand hover:underline">
               Gestionar
             </Link>
           </div>
           <ReportsChart data={d.chart} />
         </div>
 
-        <div className="rounded-3xl border border-border bg-card p-6 lg:col-span-2">
+        <div className="rounded-xl border border-border bg-card p-6 lg:col-span-2">
           <div className="mb-4 flex items-center gap-2">
-            <Activity className="h-5 w-5 text-secondary" />
+            <Activity className="h-5 w-5 text-brand" />
             <h2 className="text-lg font-semibold text-foreground">Actividad reciente</h2>
           </div>
           {d.activity.length === 0 ? (
@@ -189,7 +189,7 @@ export default async function AdminDashboard() {
             <ul className="space-y-3">
               {d.activity.map((a, i) => (
                 <li key={i} className="flex items-start gap-3 text-sm">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-secondary" />
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
                   <div className="min-w-0 flex-1">
                     <p className="font-medium text-foreground">{ACTION_LABELS[a.action] ?? a.action}</p>
                     {a.detail && <p className="truncate text-muted-foreground">{a.detail}</p>}

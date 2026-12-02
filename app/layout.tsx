@@ -1,45 +1,54 @@
-import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import '@fontsource-variable/plus-jakarta-sans'
-import './globals.css'
+import type { Metadata, Viewport } from "next"
+import { Analytics } from "@vercel/analytics/next"
+// Fuentes alojadas en el propio sitio (no se piden a Google en cada visita)
+import "@fontsource-variable/inter"
+import "@fontsource-variable/plus-jakarta-sans"
+import "@fontsource-variable/jetbrains-mono"
+import "./globals.css"
+import { SITE } from "@/lib/site"
 
-const inter = Inter({ 
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const description =
+  "Kodeia crea páginas web, automatiza procesos y desarrolla software a medida para empresas en Colombia. Menos trabajo repetitivo, más tiempo para tu negocio."
 
 export const metadata: Metadata = {
-  title: { default: 'AOS | AOteSoft', template: '%s | AOS' },
-  description: 'Desarrollo de software a medida y automatización de procesos e informes para empresas en Colombia.',
-  keywords: ['software a medida', 'desarrollo web', 'e-commerce', 'consultoria tecnologica', 'AOteSoft', 'Colombia'],
-  authors: [{ name: 'AOteSoft' }],
-  icons: {
-    icon: '/images/favicon3.png',
-    apple: '/images/favicon3.png',
-  },
+  metadataBase: new URL(SITE.url),
+  title: { default: `${SITE.name} · ${SITE.descriptor}`, template: `%s · ${SITE.name}` },
+  description,
+  applicationName: SITE.name,
+  keywords: [
+    "Kodeia",
+    "software a medida",
+    "automatización de procesos",
+    "páginas web",
+    "desarrollo web",
+    "automatización de informes",
+    "Cauca",
+    "Popayán",
+    "Colombia",
+  ],
+  authors: [{ name: SITE.founder }],
+  creator: SITE.name,
   openGraph: {
-    title: 'AOS - Tecnología en la que puedes confiar',
-    description: 'Software a medida y automatización de procesos para tu empresa.',
-    type: 'website',
+    type: "website",
+    locale: "es_CO",
+    siteName: SITE.name,
+    title: `${SITE.name} · ${SITE.descriptor}`,
+    description,
   },
+  twitter: { card: "summary_large_image", title: `${SITE.name} · ${SITE.descriptor}`, description },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#1e3a5f',
-  width: 'device-width',
+  themeColor: "#F6F8FB",
+  colorScheme: "light",
+  width: "device-width",
   initialScale: 1,
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" data-scroll-behavior="smooth">
-      <body className={`${inter.variable} font-sans antialiased`}>
+    <html lang="es-CO" data-scroll-behavior="smooth">
+      <body className="font-sans text-body antialiased">
         {children}
         <Analytics />
       </body>

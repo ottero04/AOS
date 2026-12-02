@@ -256,7 +256,7 @@ export function ProjectForm({ project, open, onOpenChange, onSave }: ProjectForm
             <button
               type="button"
               onClick={() => openPicker("main")}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-secondary hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
             >
               <Images className="h-4 w-4" />
               Elegir de las imágenes ya subidas
@@ -296,7 +296,7 @@ export function ProjectForm({ project, open, onOpenChange, onSave }: ProjectForm
               <button
                 type="button"
                 onClick={() => openPicker("extra")}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-secondary hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
               >
                 <Images className="h-4 w-4" />
                 Agregar de las imágenes ya subidas
@@ -305,9 +305,9 @@ export function ProjectForm({ project, open, onOpenChange, onSave }: ProjectForm
             <input ref={extraInput} type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleExtra} className="hidden" />
           </div>
 
-          <div className="flex items-center justify-between gap-4 rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+          <div className="flex items-center justify-between gap-4 rounded-xl border border-[#F5D9A8] bg-[#FDF3E3] p-4">
             <div className="flex items-start gap-3">
-              <Star className="mt-0.5 h-5 w-5 text-amber-500" />
+              <Star className="mt-0.5 h-5 w-5 text-ambar" />
               <div>
                 <p className="text-sm font-semibold">Proyecto destacado</p>
                 <p className="text-xs text-muted-foreground">Aparece en el carrusel de la página principal (se recomiendan 4).</p>
@@ -340,7 +340,7 @@ export function ProjectForm({ project, open, onOpenChange, onSave }: ProjectForm
                       type="button"
                       onClick={() => pick(img.url)}
                       title={new Date(img.uploadedAt).toLocaleString("es-CO")}
-                      className="relative aspect-video overflow-hidden rounded-lg border-2 border-transparent hover:border-secondary"
+                      className="relative aspect-video overflow-hidden rounded-lg border-2 border-transparent hover:border-brand"
                     >
                       <Image src={img.url} alt="" fill sizes="160px" className="object-cover" />
                     </button>
@@ -350,7 +350,7 @@ export function ProjectForm({ project, open, onOpenChange, onSave }: ProjectForm
             </div>
           )}
 
-          {error && <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+          {error && <p className="rounded-lg border border-[#F2C8C4] bg-[#FDF1F0] p-3 text-sm text-danger">{error}</p>}
 
           <DialogFooter className="flex gap-2 sm:justify-end">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)} disabled={busy}>
@@ -361,7 +361,7 @@ export function ProjectForm({ project, open, onOpenChange, onSave }: ProjectForm
             </Button>
             <Button
               type="button"
-              className="bg-secondary text-secondary-foreground hover:bg-secondary/90"
+              className=""
               onClick={() => submit("published")}
               disabled={busy}
             >

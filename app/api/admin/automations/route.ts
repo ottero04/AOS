@@ -19,12 +19,19 @@ function sanitize(b: any) {
     isPublic: b.isPublic === true,
     publicTitle: safeText(b.publicTitle, 120),
     publicSummary: safeText(b.publicSummary, 400),
+    caseClient: safeText(b.caseClient, 120),
+    caseProblem: safeText(b.caseProblem, 600),
+    caseSolution: safeText(b.caseSolution, 600),
+    caseResult: safeText(b.caseResult, 300),
+    clientPermission: b.clientPermission === true,
   }
 }
 
 const SELECT = `SELECT id, title, client, category, description, status, drive_url AS "driveUrl",
   reports_count AS "reportsCount", last_report_at AS "lastReportAt", is_public AS "isPublic",
   public_title AS "publicTitle", public_summary AS "publicSummary",
+  case_client AS "caseClient", case_problem AS "caseProblem", case_solution AS "caseSolution",
+  case_result AS "caseResult", client_permission AS "clientPermission",
   created_at AS "createdAt", updated_at AS "updatedAt" FROM automations`
 
 export async function GET(request: Request) {
@@ -61,10 +68,12 @@ export async function POST(request: Request) {
   const id = crypto.randomUUID()
   await sql(
     `INSERT INTO automations (id, title, client, category, description, status, drive_url, reports_count,
-       is_public, public_title, public_summary, last_report_at)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11, CASE WHEN $8 > 0 THEN now() ELSE NULL END)`,
+       is_public, public_title, public_summary, case_client, case_problem, case_solution, case_result,
+       client_permission, last_report_at)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16, CASE WHEN $8 > 0 THEN now() ELSE NULL END)`,
     [id, d.title, d.client, d.category, d.description, d.status, d.driveUrl, d.reportsCount,
-     d.isPublic, d.publicTitle, d.publicSummary]
+     d.isPublic, d.publicTitle, d.publicSummary, d.caseClient, d.caseProblem, d.caseSolution, d.caseResult,
+     d.clientPermission]
   )
   await logActivity("automatizacion_creada", d.title)
   revalidatePath("/")
@@ -81,10 +90,12 @@ export async function PUT(request: Request) {
   if (!d.title) return NextResponse.json({ error: "El nombre es requerido" }, { status: 400 })
   const rows = await sql(
     `UPDATE automations SET title=$2, client=$3, category=$4, description=$5, status=$6, drive_url=$7,
-       reports_count=$8, is_public=$9, public_title=$10, public_summary=$11, updated_at=now()
+       reports_count=$8, is_public=$9, public_title=$10, public_summary=$11, case_client=$12,
+       case_problem=$13, case_solution=$14, case_result=$15, client_permission=$16, updated_at=now()
      WHERE id=$1 RETURNING id`,
     [String(body.id), d.title, d.client, d.category, d.description, d.status, d.driveUrl,
-     d.reportsCount, d.isPublic, d.publicTitle, d.publicSummary]
+     d.reportsCount, d.isPublic, d.publicTitle, d.publicSummary, d.caseClient, d.caseProblem,
+     d.caseSolution, d.caseResult, d.clientPermission]
   )
   if (!rows[0]) return NextResponse.json({ error: "No encontrada" }, { status: 404 })
   await logActivity("automatizacion_editada", d.title)

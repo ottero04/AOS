@@ -112,7 +112,7 @@ export default function ProjectsPage() {
   if (isLoading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-secondary border-t-transparent" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand border-t-transparent" />
       </div>
     )
   }
@@ -129,7 +129,7 @@ export default function ProjectsPage() {
           <Button
             onClick={handleAddNew}
             size="lg"
-            className="gap-2 bg-secondary text-secondary-foreground hover:bg-secondary/90"
+            className="gap-2"
           >
             <Plus className="h-5 w-5" />
             Nuevo Proyecto
@@ -139,15 +139,15 @@ export default function ProjectsPage() {
 
       {/* Stats Cards */}
       <div className="mb-8 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-xl border border-border bg-card p-6">
           <p className="text-sm font-medium text-muted-foreground">Total Proyectos</p>
           <p className="mt-2 font-sans text-4xl font-bold tracking-tight text-foreground">{projects.length}</p>
         </div>
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-xl border border-border bg-card p-6">
           <p className="text-sm font-medium text-muted-foreground">Publicados</p>
-          <p className="mt-2 font-sans text-4xl font-bold tracking-tight text-secondary">{publishedCount}</p>
+          <p className="mt-2 font-sans text-4xl font-bold tracking-tight text-brand">{publishedCount}</p>
         </div>
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-xl border border-border bg-card p-6">
           <p className="text-sm font-medium text-muted-foreground">Borradores</p>
           <p className="mt-2 font-sans text-4xl font-bold tracking-tight text-muted-foreground">{draftCount}</p>
         </div>
@@ -168,8 +168,8 @@ export default function ProjectsPage() {
 
       {/* Projects Grid */}
       {filteredProjects.length === 0 ? (
-        <div className="rounded-3xl border-2 border-dashed border-border bg-card/50 p-16 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-muted">
+        <div className="rounded-xl border-2 border-dashed border-border bg-card/50 p-16 text-center">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-muted">
             <FolderKanban className="h-8 w-8 text-muted-foreground" />
           </div>
           <h3 className="text-lg font-semibold text-foreground">
@@ -181,7 +181,7 @@ export default function ProjectsPage() {
           {!searchTerm && (
             <Button
               onClick={handleAddNew}
-              className="mt-6 gap-2 bg-secondary text-secondary-foreground hover:bg-secondary/90"
+              className="mt-6 gap-2"
             >
               <Plus className="h-4 w-4" />
               Crear Proyecto

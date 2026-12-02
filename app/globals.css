@@ -3,73 +3,123 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ============================================================
+   Kodeia — sistema de marca
+   Tema claro activo. Los valores oscuros están listos en .dark
+   (se activan agregando la clase "dark" al <html>).
+   Proporción: 70 % fondos claros · 20 % azul noche · 8 % azul Kodeia · 2 % ámbar.
+   Sin degradados. El ámbar nunca va como texto sobre fondo claro.
+   ============================================================ */
 :root {
-  --background: oklch(0.98 0.005 240);
-  --foreground: oklch(0.15 0.02 240);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.02 240);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.02 240);
-  --primary: oklch(0.45 0.15 240);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.55 0.12 200);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.95 0.01 240);
-  --muted-foreground: oklch(0.45 0.02 240);
-  --accent: oklch(0.96 0.02 240);
-  --accent-foreground: oklch(0.20 0.03 240);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.90 0.01 240);
-  --input: oklch(0.90 0.01 240);
-  --ring: oklch(0.45 0.15 240);
-  --chart-1: oklch(0.45 0.15 240);
-  --chart-2: oklch(0.55 0.12 200);
-  --chart-3: oklch(0.60 0.15 180);
-  --chart-4: oklch(0.50 0.10 220);
-  --chart-5: oklch(0.40 0.12 250);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.18 0.03 240);
-  --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.55 0.12 200);
-  --sidebar-primary-foreground: oklch(0.98 0 0);
-  --sidebar-accent: oklch(0.25 0.04 240);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.28 0.03 240);
-  --sidebar-ring: oklch(0.55 0.12 200);
+  /* Marca */
+  --brand: #2450E0;          /* botones principales, enlaces, la K */
+  --brand-strong: #1A3BAE;   /* hover */
+  --brand-soft: #E8EEFD;     /* fondos suaves de marca */
+  --ambar: #F2A93B;          /* detalles pequeños (la idea) */
+  /* Texto */
+  --ink-strong: #0B1A33;     /* títulos y secciones premium */
+  --ink: #24324A;            /* párrafos */
+  --ink-muted: #55627A;      /* notas */
+  /* Superficies */
+  --surface: #F6F8FB;        /* fondo */
+  --surface-raised: #FFFFFF; /* tarjetas */
+  --line: #E1E6EF;           /* bordes */
+  /* Estados */
+  --success: #0F7A55;
+  --danger: #C0352B;
+
+  /* Variables que usan los componentes del panel (shadcn), mapeadas a la marca */
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--surface-raised);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--brand-soft);
+  --secondary-foreground: var(--brand-strong);
+  --muted: #EEF2F7;
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--ink-strong);
+  --destructive: var(--danger);
+  --destructive-foreground: #FFFFFF;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
+  --chart-1: var(--brand);
+  --chart-2: var(--ink-strong);
+  --chart-3: #6B8EFF;
+  --chart-4: var(--ambar);
+  --chart-5: var(--ink-muted);
+  --radius: 10px;
+  --sidebar: var(--ink-strong);
+  --sidebar-foreground: #F3F6FB;
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #16264A;
+  --sidebar-accent-foreground: #F3F6FB;
+  --sidebar-border: #22304A;
+  --sidebar-ring: #6B8EFF;
 }
 
 .dark {
-  --background: oklch(0.12 0.02 240);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.16 0.02 240);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.16 0.02 240);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.55 0.15 200);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.45 0.12 240);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.22 0.02 240);
-  --muted-foreground: oklch(0.65 0.01 240);
-  --accent: oklch(0.22 0.02 240);
-  --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.45 0.18 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.28 0.02 240);
-  --input: oklch(0.28 0.02 240);
-  --ring: oklch(0.55 0.15 200);
-  --chart-1: oklch(0.55 0.15 200);
-  --chart-2: oklch(0.50 0.12 220);
-  --chart-3: oklch(0.60 0.12 180);
-  --chart-4: oklch(0.55 0.10 240);
-  --chart-5: oklch(0.45 0.15 260);
+  --brand: #6B8EFF;
+  --brand-strong: #93AEFF;
+  --brand-soft: #18264A;
+  --ambar: #F5B451;
+  --ink-strong: #F3F6FB;
+  --ink: #D5DDEA;
+  --ink-muted: #9AA8BE;
+  --surface: #0A1222;
+  --surface-raised: #111C31;
+  --line: #22304A;
+  --primary-foreground: #0A1222;
+  --muted: #16223A;
+  --sidebar: #070E1B;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: 'Plus Jakarta Sans Variable', var(--font-inter), system-ui, sans-serif;
-  --font-mono: 'Geist Mono', monospace;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* Colores de marca como utilidades: bg-brand, text-ink-strong, border-line... */
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-ambar: var(--ambar);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  /* Escala tipográfica de Kodeia: text-display, text-h1, text-body-lg... */
+  --text-display: 4rem;
+  --text-display--line-height: 4.25rem;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: 2.75rem;
+  --text-h1--line-height: 3.125rem;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: 2rem;
+  --text-h2--line-height: 2.375rem;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.75rem;
+  --text-h3--letter-spacing: -0.01em;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -94,10 +144,13 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  /* Radios: 6 etiquetas (sm) · 10 botones y campos (lg) · 16 tarjetas (xl/card) */
+  --radius-sm: 6px;
+  --radius-md: 8px;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: 16px;
+  --radius-card: 16px;
+  --radius-tag: 6px;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -117,7 +170,18 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    color: var(--ink-strong);
+    font-weight: 800;
+  }
+  h3, h4 {
+    font-weight: 700;
+  }
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
   }
 }
 
@@ -126,6 +190,11 @@ html[data-scroll-behavior="smooth"] {
 }
 
 ::selection {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--brand-soft);
+  color: var(--ink-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-scroll-behavior="smooth"] { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

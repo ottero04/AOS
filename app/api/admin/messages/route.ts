@@ -9,7 +9,7 @@ export async function GET(request: Request) {
   if (denied) return denied
   if (!hasDb()) return NO_DB
   const messages = await sql(
-    "SELECT id, nombre, email, mensaje, created_at, read_at FROM contact_messages ORDER BY created_at DESC LIMIT 200"
+    "SELECT id, nombre, email, servicio, mensaje, created_at, read_at FROM contact_messages ORDER BY created_at DESC LIMIT 200"
   )
   return NextResponse.json({ messages })
 }

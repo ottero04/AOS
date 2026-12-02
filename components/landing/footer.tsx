@@ -1,15 +1,15 @@
-import Image from "next/image"
 import Link from "next/link"
 import { Mail, MapPin } from "lucide-react"
-import { SocialLinks, getSocialLinks } from "./social-links"
 import type { SiteContent } from "@/lib/content"
+import { Logo } from "@/components/brand/logo"
+import { SocialLinks, getSocialLinks } from "./social-links"
 
 const footerLinks = [
-  { label: "Inicio", href: "/#inicio" },
-  { label: "Nosotros", href: "/#nosotros" },
   { label: "Servicios", href: "/#servicios" },
-  { label: "AOS Flow", href: "/#automatizacion" },
-  { label: "Proyectos", href: "/#proyectos" },
+  { label: "Productos", href: "/#productos" },
+  { label: "Casos", href: "/#casos" },
+  { label: "Trabajos", href: "/proyectos" },
+  { label: "Sobre mí", href: "/#sobre-mi" },
   { label: "Contacto", href: "/#contacto" },
 ]
 
@@ -17,73 +17,58 @@ export function Footer({ content }: { content: SiteContent }) {
   const hasSocial = getSocialLinks(content).length > 0
 
   return (
-    <footer className="bg-slate-900 text-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-          <div className="lg:col-span-1">
-            <Link href="/" className="inline-block">
-              <Image
-                src="/images/aoslogoo.png"
-                alt="AOS"
-                width={120}
-                height={40}
-                className="brightness-0 invert"
-                style={{ width: "auto", height: "auto" }}
-              />
-            </Link>
-            <p className="mt-4 text-slate-400 text-sm leading-relaxed">
-              Tecnología en la que puedes confiar. Soluciones digitales que impulsan tu negocio.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-white mb-4">Navegación</h3>
-            <ul className="space-y-3">
-              {footerLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-slate-400 hover:text-white text-sm transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-white mb-4">Contacto</h3>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href={`mailto:${content.email}`}
-                  className="flex items-center gap-2 text-slate-400 hover:text-white text-sm transition-colors"
-                >
-                  <Mail className="h-4 w-4" />
-                  {content.email}
-                </a>
-              </li>
-              {content.location && (
-                <li className="flex items-center gap-2 text-slate-400 text-sm">
-                  <MapPin className="h-4 w-4" />
-                  {content.location}
-                </li>
-              )}
-            </ul>
-          </div>
-
+    <footer className="bg-ink-strong text-[#D5DDEA]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Link href="/" aria-label="Kodeia — Inicio" className="inline-block rounded-lg">
+            <Logo variant="dark" size={36} withDescriptor />
+          </Link>
+          <p className="mt-5 max-w-xs text-small text-[#9AA8BE]">
+            Páginas web, automatización de procesos y software a medida desde el Cauca para toda Colombia.
+          </p>
           {hasSocial && (
-            <div>
-              <h3 className="font-semibold text-white mb-4">Síguenos</h3>
+            <div className="mt-6">
               <SocialLinks content={content} />
             </div>
           )}
         </div>
+
+        <nav aria-label="Pie de página">
+          <p className="text-label font-semibold uppercase tracking-[0.08em] text-[#9AA8BE]">Navegación</p>
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1 lg:grid-cols-1">
+            {footerLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-flex min-h-9 items-center text-small hover:text-white">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <p className="text-label font-semibold uppercase tracking-[0.08em] text-[#9AA8BE]">Contacto</p>
+          <ul className="mt-4 space-y-3 text-small">
+            <li>
+              <a href={`mailto:${content.email}`} className="inline-flex min-h-9 items-center gap-2 break-all hover:text-white">
+                <Mail className="size-4 shrink-0" aria-hidden />
+                {content.email}
+              </a>
+            </li>
+            {content.location && (
+              <li className="flex items-center gap-2">
+                <MapPin className="size-4 shrink-0" aria-hidden />
+                {content.location}
+              </li>
+            )}
+          </ul>
+        </div>
       </div>
 
-      <div className="border-t border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-          <p className="text-center text-slate-500 text-sm">
-            © {new Date().getFullYear()} AOS by AOteSoft. Todos los derechos reservados.
-          </p>
+      <div className="border-t border-[#22304A]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-label text-[#9AA8BE] sm:flex-row sm:justify-between sm:px-8">
+          <p>© {new Date().getFullYear()} Kodeia · Software y automatización</p>
+          <p>Hecho en el Cauca, Colombia</p>
         </div>
       </div>
     </footer>

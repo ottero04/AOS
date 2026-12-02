@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
-import { Lock, Eye, EyeOff, ArrowLeft, Shield, Smartphone } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft, ShieldCheck, Smartphone } from "lucide-react";
+import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -51,132 +51,92 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      {/* Left Side - Branding */}
-      {/* Left Side - Branding */}
-      <div className="relative hidden w-1/2 bg-gradient-to-br from-primary via-primary to-secondary lg:flex lg:items-center lg:justify-center">
-        <div className="absolute inset-0 opacity-10">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
-              backgroundSize: "32px 32px",
-            }}
-          />
-        </div>
-
-        {/* Botón separado, arriba a la izquierda */}
+    <div className="flex min-h-screen bg-surface">
+      {/* Columna de marca */}
+      <div className="relative hidden w-[44%] flex-col justify-between bg-ink-strong p-12 lg:flex">
         <Link
           href="/"
-          className="group absolute left-8 top-8 inline-flex items-center gap-2 text-primary-foreground/70 transition-colors hover:text-primary-foreground"
+          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg text-small font-semibold text-[#9AA8BE] hover:text-white"
         >
-          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-          Volver al inicio
+          <ArrowLeft className="h-4 w-4" />
+          Volver al sitio
         </Link>
-
-        {/* Logo y título centrados */}
-        <div className="relative text-center px-8">
-          <Image
-            src="/images/aoslogoo.png"
-            alt="AOS"
-            width={220}
-            height={80}
-            className="mx-auto brightness-0 invert"
-            style={{ width: "100", height: "100" }}
-            priority
-          />
-          <h1 className="mt-10 font-sans text-4xl font-bold tracking-tight text-primary-foreground">
-            Panel de Administracion
-          </h1>
+        <div>
+          <Logo variant="dark" size={56} withDescriptor />
+          <h1 className="mt-12 text-h1 text-[#F3F6FB]">Panel de administración</h1>
+          <p className="mt-4 max-w-sm text-body-lg text-[#D5DDEA]">
+            Proyectos, automatizaciones, mensajes y contenido de tu página en un solo lugar.
+          </p>
         </div>
+        <p className="flex items-center gap-2 text-small text-[#9AA8BE]">
+          <ShieldCheck className="h-4 w-4" />
+          Acceso protegido con verificación en dos pasos
+        </p>
       </div>
 
-      {/* Right Side - Login Form */}
-      <div className="flex w-full items-center justify-center bg-background px-6 lg:w-1/2">
+      {/* Formulario */}
+      <div className="flex w-full items-center justify-center px-6 py-12 lg:w-[56%]">
         <div className="w-full max-w-md">
-          {/* Mobile Logo */}
-          <div className="mb-10 text-center lg:hidden">
-            <Link href="/">
-              <Image
-                src="/images/aoslogoo.png"
-                alt="AOS"
-                width={160}
-                height={55}
-                className="mx-auto"
-                style={{ width: "100", height: "100" }}
-              />
+          <div className="mb-10 lg:hidden">
+            <Link href="/" aria-label="Kodeia — Inicio" className="inline-block rounded-lg">
+              <Logo size={40} />
             </Link>
-            <h1 className="mt-4 font-sans text-2xl font-bold text-foreground">
-              Panel de Administracion
-            </h1>
           </div>
 
-          <div className="mb-10 text-center">
-            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary shadow-lg shadow-primary/20">
-              <Lock className="h-10 w-10 text-primary-foreground" />
-            </div>
-            <h2 className="font-sans text-3xl font-bold text-foreground">
-              Bienvenido
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              Ingresa tus credenciales para continuar
-            </p>
-          </div>
+          <h2 className="text-h2">Iniciar sesión</h2>
+          <p className="mt-2 text-ink-muted">Ingresa tus credenciales para continuar</p>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="mt-10 space-y-6">
             <div>
-              <label className="mb-2.5 block text-sm font-semibold text-foreground">
+              <label htmlFor="login-user" className="mb-2 block text-small font-semibold text-ink-strong">
                 Usuario
               </label>
               <Input
+                id="login-user"
                 type="text"
-                placeholder="Ingresa tu usuario"
+                placeholder="Tu usuario"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
                 autoComplete="username"
-                className="h-14 rounded-xl border-border bg-muted/30 px-5 text-base transition-all duration-200 placeholder:text-muted-foreground/60 focus:border-primary focus:bg-background focus:ring-2 focus:ring-primary/20"
+                className="h-12"
               />
             </div>
 
             <div>
-              <label className="mb-2.5 block text-sm font-semibold text-foreground">
-                Contrasena
+              <label htmlFor="login-pass" className="mb-2 block text-small font-semibold text-ink-strong">
+                Contraseña
               </label>
               <div className="relative">
                 <Input
+                  id="login-pass"
                   type={showPassword ? "text" : "password"}
-                  placeholder="Ingresa tu contrasena"
+                  placeholder="Tu contraseña"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   autoComplete="current-password"
-                  className="h-14 rounded-xl border-border bg-muted/30 px-5 pr-14 text-base transition-all duration-200 placeholder:text-muted-foreground/60 focus:border-primary focus:bg-background focus:ring-2 focus:ring-primary/20"
+                  className="h-12 pr-14"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-5 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
-                  aria-label={
-                    showPassword ? "Ocultar contrasena" : "Mostrar contrasena"
-                  }
+                  className="absolute right-1 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-lg text-ink-muted hover:text-ink-strong"
+                  aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
                 >
-                  {showPassword ? (
-                    <EyeOff className="h-5 w-5" />
-                  ) : (
-                    <Eye className="h-5 w-5" />
-                  )}
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
 
             {needsCode && (
               <div>
-                <label className="mb-2.5 flex items-center gap-2 text-sm font-semibold text-foreground">
+                <label htmlFor="login-code" className="mb-2 flex items-center gap-2 text-small font-semibold text-ink-strong">
                   <Smartphone className="h-4 w-4" />
                   Código de verificación
                 </label>
                 <Input
+                  id="login-code"
                   type="text"
                   inputMode="numeric"
                   autoComplete="one-time-code"
@@ -187,43 +147,33 @@ export default function LoginPage() {
                   onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                   required
                   autoFocus
-                  className="h-14 rounded-xl border-border bg-muted/30 px-5 text-center text-2xl tracking-[0.5em] transition-all duration-200 focus:border-primary focus:bg-background focus:ring-2 focus:ring-primary/20"
+                  className="h-14 text-center font-mono text-2xl tracking-[0.5em]"
                 />
-                <p className="mt-2 text-xs text-muted-foreground">
-                  Abre tu app autenticadora (Google Authenticator, etc.) y escribe el código de 6 dígitos.
+                <p className="mt-2 text-label text-ink-muted">
+                  Abre tu app autenticadora y escribe el código de 6 dígitos.
                 </p>
               </div>
             )}
 
             {error && (
-              <div className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm font-medium text-destructive">
+              <div className="rounded-lg border border-[#F2C8C4] bg-[#FDF1F0] p-4 text-small font-medium text-danger" role="alert">
                 {error}
               </div>
             )}
 
-            <Button
-              type="submit"
-              size="lg"
-              className="h-14 w-full gap-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-base font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-200 hover:shadow-xl hover:shadow-primary/30"
-              disabled={isLoading}
-            >
+            <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
               {isLoading ? (
-                <div className="flex items-center gap-2">
-                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
-                  Iniciando sesion...
-                </div>
+                <span className="flex items-center gap-2">
+                  <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  Verificando...
+                </span>
               ) : (
-                <>
-                  <Shield className="h-5 w-5" />
-                  Iniciar Sesion
-                </>
+                "Iniciar sesión"
               )}
             </Button>
           </form>
 
-          <p className="mt-10 text-center text-sm text-muted-foreground">
-            Acceso restringido para personal autorizado
-          </p>
+          <p className="mt-10 text-center text-label text-ink-muted">Acceso restringido para personal autorizado</p>
         </div>
       </div>
     </div>

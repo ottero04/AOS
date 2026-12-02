@@ -29,7 +29,7 @@ export function ReportsChart({ data }: { data: { name: string; informes: number 
             contentStyle={{ borderRadius: 12, border: "1px solid var(--border)", fontSize: 13 }}
             formatter={(v: number) => [v, "Informes"]}
           />
-          <Bar dataKey="informes" isAnimationActive={false} fill="#0e9aa7" radius={[0, 6, 6, 0]} maxBarSize={28} />
+          <Bar dataKey="informes" isAnimationActive={false} fill="#2450E0" radius={[0, 6, 6, 0]} maxBarSize={28} />
         </BarChart>
       </ResponsiveContainer>
     </div>
