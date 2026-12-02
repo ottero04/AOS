@@ -198,3 +198,19 @@ html[data-scroll-behavior="smooth"] {
   html[data-scroll-behavior="smooth"] { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Aparición suave al hacer scroll. Solo donde el navegador lo soporta de forma nativa:
+   si no, el contenido simplemente se ve (nunca queda oculto). */
+@keyframes kd-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: kd-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}

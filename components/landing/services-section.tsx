@@ -26,21 +26,21 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section id="servicios" className="border-t border-line bg-surface-raised py-20">
+    <section id="servicios" className="relative border-t border-line bg-surface-raised py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="max-w-2xl">
+        <div className="reveal mx-auto max-w-2xl text-center">
           <p className="text-label font-semibold uppercase tracking-[0.08em] text-brand">Servicios</p>
-          <h2 className="mt-3 text-h2">Tres formas de ahorrarle trabajo a tu negocio</h2>
-          <p className="mt-4 text-body-lg text-ink">
+          <h2 className="mt-3 text-h2 sm:text-h1">Tres formas de ahorrarle trabajo a tu negocio</h2>
+          <p className="mt-5 text-body-lg text-ink">
             Empiezo por entender cómo trabajas hoy. Después te propongo la solución más simple que resuelva el problema.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {services.map((s) => (
-            <article key={s.title} className="flex flex-col rounded-xl border border-line bg-surface-raised p-7">
-              <span className="flex size-12 items-center justify-center rounded-lg bg-brand-soft">
-                <s.icon className="size-6 text-brand" aria-hidden />
+            <article key={s.title} className="reveal group flex flex-col rounded-xl border border-line bg-surface-raised p-8 transition-colors duration-300 hover:border-brand/40">
+              <span className="flex size-12 items-center justify-center rounded-lg bg-brand-soft transition-colors duration-300 group-hover:bg-brand">
+                <s.icon className="size-6 text-brand transition-colors duration-300 group-hover:text-white" aria-hidden />
               </span>
               <h3 className="mt-6 text-h3">{s.title}</h3>
               <p className="mt-3 text-body text-ink">{s.promise}</p>

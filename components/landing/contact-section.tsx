@@ -45,11 +45,11 @@ export function ContactSection({ content }: { content: SiteContent }) {
   const label = "mb-2 block text-small font-semibold text-ink-strong"
 
   return (
-    <section id="contacto" className="bg-surface py-20">
+    <section id="contacto" className="bg-surface py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="max-w-2xl">
+        <div className="reveal max-w-2xl">
           <p className="text-label font-semibold uppercase tracking-[0.08em] text-brand">Contacto</p>
-          <h2 className="mt-3 text-h2">Cuéntame qué necesitas</h2>
+          <h2 className="mt-3 text-h2 sm:text-h1">Cuéntame qué necesitas</h2>
           <p className="mt-4 text-body-lg text-ink">Te respondo con una propuesta clara, sin compromiso.</p>
         </div>
 
