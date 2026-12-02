@@ -42,7 +42,11 @@ export default async function HomePage() {
         <HeroSection content={content} />
         <ServicesSection />
         <ProductsSection content={content} />
-        <CasesSection cases={cases} hasWorks={works.length > 0} />
+        <CasesSection
+          cases={cases}
+          works={[...works.filter((w) => w.featured), ...works.filter((w) => !w.featured)].slice(0, 3)}
+          totalWorks={works.length}
+        />
         <AboutSection content={content} />
         <ContactSection content={content} />
       </main>

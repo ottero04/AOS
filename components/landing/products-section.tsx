@@ -4,24 +4,34 @@ import { RUTEK } from "@/lib/site"
 import { whatsappUrl, type SiteContent } from "@/lib/content"
 
 const features = [
-  { icon: CalendarClock, text: "Detecta qué revisiones están por vencer." },
-  { icon: MessageCircle, text: "Le escribe a cada cliente por WhatsApp a tiempo." },
-  { icon: Users, text: "Ayuda al CDA a recuperar clientes que olvidan renovar." },
+  { icon: CalendarClock, text: "Detectará qué revisiones están por vencer." },
+  { icon: MessageCircle, text: "Le escribirá a cada cliente por WhatsApp a tiempo." },
+  { icon: Users, text: "Está pensado para que el CDA recupere a los clientes que olvidan renovar." },
 ]
 
 export function ProductsSection({ content }: { content: SiteContent }) {
   const cta = RUTEK.url
     ? { href: RUTEK.url, label: "Conocer Rutek" }
-    : { href: whatsappUrl(content, "Hola, quiero saber más sobre Rutek para mi CDA."), label: "Pregúntame por Rutek" }
+    : {
+        href: whatsappUrl(content, "Hola, tengo un CDA y quiero saber cuándo estará listo Rutek."),
+        label: "Avísame cuando esté listo",
+      }
 
   return (
-    <section id="productos" className="bg-ink-strong py-20 text-[#D5DDEA]">
+    <section id="productos" className="bg-ink-strong py-24 text-[#D5DDEA] sm:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="text-label font-semibold uppercase tracking-[0.08em] text-[#93AEFF]">Producto propio</p>
-          <h2 className="mt-3 text-h1 text-[#F3F6FB]">Rutek</h2>
-          <p className="mt-4 max-w-xl text-body-lg">
-            Recordatorios de vencimiento de la revisión técnico-mecánica por WhatsApp, pensados para los CDA.
+          <div className="reveal flex flex-wrap items-center gap-3">
+            <p className="text-label font-semibold uppercase tracking-[0.08em] text-[#93AEFF]">Producto propio</p>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#18264A] px-3 py-1 text-label font-semibold text-[#F3F6FB]">
+              <span className="size-1.5 rounded-full bg-ambar" aria-hidden />
+              En desarrollo
+            </span>
+          </div>
+          <h2 className="reveal mt-4 text-[2.5rem] leading-[2.875rem] text-[#F3F6FB] sm:text-display sm:leading-[4.25rem]">Rutek</h2>
+          <p className="reveal mt-4 max-w-xl text-body-lg">
+            Estoy construyendo Rutek: recordatorios de vencimiento de la revisión técnico-mecánica por WhatsApp,
+            pensados para los CDA.
           </p>
           <ul className="mt-8 space-y-4">
             {features.map((f) => (
@@ -42,14 +52,14 @@ export function ProductsSection({ content }: { content: SiteContent }) {
         </div>
 
         {/* Ilustración de un recordatorio (mensaje de ejemplo, sin datos reales) */}
-        <div className="mx-auto w-full max-w-sm rounded-xl border border-[#22304A] bg-[#111C31] p-5">
+        <div className="reveal mx-auto w-full max-w-sm rounded-xl border border-[#22304A] bg-[#111C31] p-5">
           <div className="flex items-center gap-3 border-b border-[#22304A] pb-4">
             <span className="flex size-10 items-center justify-center rounded-full bg-brand">
               <BellRing className="size-5 text-white" aria-hidden />
             </span>
             <div>
               <p className="font-display font-bold text-[#F3F6FB]">CDA · Recordatorios</p>
-              <p className="text-label text-[#9AA8BE]">Mensaje de ejemplo</p>
+              <p className="text-label text-[#9AA8BE]">Vista previa</p>
             </div>
           </div>
           <div className="mt-5 rounded-lg rounded-tl-sm bg-[#16264A] p-4 text-small leading-relaxed text-[#E6ECF5]">

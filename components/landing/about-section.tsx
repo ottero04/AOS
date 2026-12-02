@@ -17,10 +17,10 @@ const process = [
 
 export function AboutSection({ content }: { content: SiteContent }) {
   return (
-    <section id="sobre-mi" className="border-t border-line bg-surface-raised py-20">
+    <section id="sobre-mi" className="border-t border-line bg-surface-raised py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div className="mx-auto w-full max-w-[16rem] sm:max-w-sm">
+          <div className="reveal mx-auto w-full max-w-[16rem] sm:max-w-sm">
             <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-brand-soft">
               {content.aboutPhotoUrl ? (
                 <Image
@@ -43,7 +43,7 @@ export function AboutSection({ content }: { content: SiteContent }) {
 
           <div>
             <p className="text-label font-semibold uppercase tracking-[0.08em] text-brand">Sobre mí</p>
-            <h2 className="mt-3 text-h2">Hola, soy Robinson Otero</h2>
+            <h2 className="mt-3 text-h2 sm:text-h1">Hola, soy Robinson Otero</h2>
             <p className="mt-5 text-body-lg text-ink">
               Soy ingeniero de sistemas del Cauca y fundador de Kodeia. Creé Kodeia para que las empresas de la región
               tengan acceso a tecnología bien hecha: páginas web, automatizaciones y software que resuelven problemas
