@@ -6,6 +6,7 @@ import { isSafeHttpUrl } from "./project-card-public"
 import { CATEGORY_LABELS, type SuccessCase } from "@/lib/content"
 import type { Project } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { PointerVars } from "@/components/motion/pointer-vars"
 
 function hostOf(url: string) {
   try {
@@ -27,8 +28,9 @@ export function CasesSection({
   if (cases.length === 0 && works.length === 0) return null
 
   return (
-    <section id="casos" className="bg-surface py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="casos" className="relative overflow-hidden py-24 sm:py-32">
+      <div className="kd-glow kd-drift-a left-[-10%] top-1/3 h-[420px] w-[520px] bg-brand-fill opacity-[0.10]" aria-hidden />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="text-label font-semibold uppercase tracking-[0.08em] text-brand">
             {cases.length > 0 ? "Casos de éxito" : "Trabajos"}
@@ -51,7 +53,8 @@ export function CasesSection({
             )}
           >
             {cases.map((c) => (
-              <article key={c.id} className="reveal flex flex-col rounded-xl border border-line bg-surface-raised p-8">
+              <article key={c.id} className="reveal kd-spot group flex flex-col rounded-xl border border-line bg-surface-raised/70 p-8 backdrop-blur transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-brand/40">
+                <PointerVars />
                 <span className="w-fit rounded-sm bg-brand-soft px-2.5 py-1 text-label font-semibold text-brand-strong">
                   {CATEGORY_LABELS[c.category] ?? "Automatización"}
                 </span>
@@ -77,7 +80,7 @@ export function CasesSection({
                 </dl>
                 {c.result && (
                   <div className="mt-auto pt-6">
-                    <div className="rounded-lg bg-ink-strong p-4">
+                    <div className="rounded-lg border border-[#6B8EFF]/25 bg-brand-fill/10 p-4">
                       <p className="flex items-center gap-2 text-label font-semibold uppercase tracking-[0.06em] text-[#93AEFF]">
                         <TrendingUp className="size-4" aria-hidden />
                         Resultado

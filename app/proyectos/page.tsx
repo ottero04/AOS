@@ -22,7 +22,7 @@ export default async function ProyectosPage() {
   })
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="dark flex min-h-screen flex-col bg-surface text-ink">
       <Header />
       <main className="flex-1 bg-surface pt-18">
         <section className="border-b border-line bg-surface-raised py-16">

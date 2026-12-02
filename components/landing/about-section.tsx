@@ -17,11 +17,13 @@ const process = [
 
 export function AboutSection({ content }: { content: SiteContent }) {
   return (
-    <section id="sobre-mi" className="border-t border-line bg-surface-raised py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="sobre-mi" className="relative overflow-hidden py-24 sm:py-32">
+      <div className="kd-topline" aria-hidden />
+      <div className="kd-glow kd-drift-b right-[-8%] top-1/4 h-[380px] w-[460px] bg-[#6B8EFF] opacity-[0.10]" aria-hidden />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="reveal mx-auto w-full max-w-[16rem] sm:max-w-sm">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-brand-soft">
+            <div className="kd-ring relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-brand-soft shadow-[0_40px_100px_-40px_rgba(36,80,224,0.7)]">
               {content.aboutPhotoUrl ? (
                 <Image
                   src={content.aboutPhotoUrl}
@@ -43,7 +45,9 @@ export function AboutSection({ content }: { content: SiteContent }) {
 
           <div>
             <p className="text-label font-semibold uppercase tracking-[0.08em] text-brand">Sobre mí</p>
-            <h2 className="mt-3 text-h2 sm:text-h1">Hola, soy Robinson Otero</h2>
+            <h2 className="mt-3 text-h2 sm:text-h1">
+              Hola, soy <span className="kd-text-grad">Robinson Otero</span>
+            </h2>
             <p className="mt-5 text-body-lg text-ink">
               Soy ingeniero de sistemas del Cauca y fundador de Kodeia. Creé Kodeia para que las empresas de la región
               tengan acceso a tecnología bien hecha: páginas web, automatizaciones y software que resuelven problemas
@@ -69,9 +73,11 @@ export function AboutSection({ content }: { content: SiteContent }) {
           <h3 className="text-label font-semibold uppercase tracking-[0.08em] text-ink-muted">Cómo trabajo</h3>
           <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((p, i) => (
-              <li key={p.title} className="rounded-xl border border-line bg-surface p-6">
+              <li key={p.title} className="reveal group rounded-xl border border-line bg-surface-raised/60 p-6 backdrop-blur transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-brand/40">
                 <div className="flex items-center justify-between">
-                  <p.icon className="size-6 text-brand" aria-hidden />
+                  <span className="flex size-10 items-center justify-center rounded-lg bg-brand-fill/20 transition-colors duration-500 group-hover:bg-brand-fill">
+                    <p.icon className="size-5 text-[#93AEFF] transition-colors duration-500 group-hover:text-white" aria-hidden />
+                  </span>
                   <span className="font-mono text-label text-ink-muted">0{i + 1}</span>
                 </div>
                 <p className="mt-4 font-display text-h3 font-bold text-ink-strong">{p.title}</p>

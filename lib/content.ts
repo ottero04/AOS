@@ -18,8 +18,8 @@ export interface SiteContent {
 }
 
 export const DEFAULT_CONTENT: SiteContent = {
-  heroTitle: "Menos trabajo repetitivo,",
-  heroHighlight: "más tiempo para tu negocio.",
+  heroTitle: "Tus procesos,",
+  heroHighlight: "en piloto automático.",
   heroSubtitle:
     "Páginas web, automatización de procesos y software a medida para empresas del Cauca y de toda Colombia. Te explico todo claro y sin tecnicismos.",
   whatsappNumber: "573177300185",

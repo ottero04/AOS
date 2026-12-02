@@ -45,19 +45,23 @@ export function ContactSection({ content }: { content: SiteContent }) {
   const label = "mb-2 block text-small font-semibold text-ink-strong"
 
   return (
-    <section id="contacto" className="bg-surface py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="contacto" className="relative overflow-hidden py-24 sm:py-32">
+      <div className="kd-topline" aria-hidden />
+      <div className="kd-glow kd-drift-a left-1/2 top-1/2 h-[440px] w-[760px] -translate-x-1/2 -translate-y-1/2 bg-brand-fill opacity-[0.14]" aria-hidden />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="reveal max-w-2xl">
           <p className="text-label font-semibold uppercase tracking-[0.08em] text-brand">Contacto</p>
-          <h2 className="mt-3 text-h2 sm:text-h1">Cuéntame qué necesitas</h2>
+          <h2 className="mt-3 text-h2 sm:text-h1">
+            Cuéntame <span className="kd-text-grad">qué necesitas</span>
+          </h2>
           <p className="mt-4 text-body-lg text-ink">Te respondo con una propuesta clara, sin compromiso.</p>
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-          <div className="rounded-xl border border-line bg-surface-raised p-6 sm:p-8">
+          <div className="kd-ring rounded-xl border border-line bg-surface-raised/80 p-6 backdrop-blur sm:p-8">
             {submitted ? (
               <div className="py-12 text-center" role="status">
-                <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-[#E3F4EC]">
+                <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-success/15">
                   <Send className="size-6 text-success" aria-hidden />
                 </span>
                 <h3 className="mt-4 text-h3">Mensaje enviado</h3>
@@ -112,9 +116,9 @@ export function ContactSection({ content }: { content: SiteContent }) {
                     onChange={(e) => setFormData({ ...formData, mensaje: e.target.value })} required maxLength={4000} rows={5} className="min-h-36" />
                 </div>
                 {error && (
-                  <p className="rounded-lg border border-[#F2C8C4] bg-[#FDF1F0] p-3 text-small text-danger" role="alert">{error}</p>
+                  <p className="rounded-lg border border-danger/30 bg-danger/10 p-3 text-small text-danger" role="alert">{error}</p>
                 )}
-                <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                <Button type="submit" size="lg" className="kd-btn-glow w-full" disabled={isSubmitting}>
                   {isSubmitting ? "Enviando..." : "Enviar mensaje"}
                 </Button>
               </form>

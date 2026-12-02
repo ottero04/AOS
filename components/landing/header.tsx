@@ -61,9 +61,9 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300",
         mobileOpen
-          ? "border-line bg-surface-raised"
+          ? "border-line bg-night"
           : scrolled
-            ? "border-line/80 bg-surface-raised/80 backdrop-blur-xl backdrop-saturate-150"
+            ? "border-white/[0.06] bg-night/70 backdrop-blur-xl backdrop-saturate-150"
             : "border-transparent bg-transparent"
       )}
     >
@@ -72,28 +72,25 @@ export function Header() {
           <Logo size={34} />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] p-1 backdrop-blur lg:flex" aria-label="Principal">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={active === link.id ? "true" : undefined}
               className={cn(
-                "relative rounded-lg px-4 py-2.5 text-small font-semibold transition-colors",
-                active === link.id ? "text-ink-strong" : "text-ink-muted hover:text-ink-strong"
+                "relative rounded-full px-4 py-2 text-small font-semibold transition-colors duration-300",
+                active === link.id ? "bg-white/[0.08] text-ink-strong" : "text-ink-muted hover:text-ink-strong"
               )}
             >
               {link.label}
-              {active === link.id && (
-                <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-brand" aria-hidden />
-              )}
             </Link>
           ))}
         </nav>
 
         <div className="hidden lg:block">
           {/* Botón secundario: el principal de cada pantalla está en su contenido */}
-          <Button asChild variant="outline">
+          <Button asChild variant="outline" className="group border-white/15 bg-white/[0.04] text-ink-strong hover:border-white/30 hover:bg-white/[0.08] hover:text-ink-strong dark:border-white/15 dark:bg-white/[0.04] dark:hover:bg-white/[0.08]">
             <Link href="/#contacto">
               Hablemos
               <ArrowRight />
@@ -103,7 +100,7 @@ export function Header() {
 
         <button
           type="button"
-          className="flex size-11 items-center justify-center rounded-lg text-ink-strong hover:bg-brand-soft lg:hidden"
+          className="flex size-11 items-center justify-center rounded-lg text-ink-strong hover:bg-white/[0.08] lg:hidden"
           onClick={() => setMobileOpen((v) => !v)}
           aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={mobileOpen}
@@ -113,7 +110,7 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <div className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-surface-raised lg:hidden">
+        <div className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-night lg:hidden">
           <nav className="mx-auto flex max-w-6xl flex-col px-5 py-6" aria-label="Menú móvil">
             {[{ href: "/", id: "inicio", label: "Inicio" }, ...navLinks, { href: "/#contacto", id: "contacto", label: "Contacto" }].map(
               (link) => (
@@ -123,7 +120,7 @@ export function Header() {
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "flex min-h-12 items-center justify-between rounded-lg px-4 text-h3 font-display font-bold",
-                    active === link.id ? "bg-brand-soft text-ink-strong" : "text-ink-strong hover:bg-surface"
+                    active === link.id ? "bg-white/[0.08] text-ink-strong" : "text-ink-strong hover:bg-white/[0.05]"
                   )}
                 >
                   {link.label}

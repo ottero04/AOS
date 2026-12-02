@@ -9,6 +9,7 @@ import { Footer } from "@/components/landing/footer"
 import { getSiteContent, getSuccessCases } from "@/lib/content"
 import { getPublishedProjects } from "@/lib/projects"
 import { SITE } from "@/lib/site"
+import { RevealObserver } from "@/components/motion/reveal-observer"
 
 // Se actualiza sola cada minuto (y al instante cuando guardas cambios en el panel)
 export const revalidate = 60
@@ -35,7 +36,8 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="dark flex min-h-screen flex-col bg-surface text-ink">
+      <RevealObserver />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Header />
       <main className="flex-1">
