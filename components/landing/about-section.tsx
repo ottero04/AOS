@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { MessageSquareText, ShieldCheck, Handshake, Search, PenTool, Rocket, LifeBuoy } from "lucide-react"
 import type { SiteContent } from "@/lib/content"
+import { KodeiaSymbol } from "@/components/brand/logo"
 
 const principles = [
   { icon: Handshake, title: "Trabajas directamente conmigo", text: "Sin intermediarios: hablas con quien diseña y construye tu solución." },
@@ -27,17 +28,20 @@ export function AboutSection({ content }: { content: SiteContent }) {
               {content.aboutPhotoUrl ? (
                 <Image
                   src={content.aboutPhotoUrl}
-                  alt="Andrés Otero, fundador de Kodeia"
+                  alt="Andrés, fundador de Kodeia"
                   fill
                   sizes="(min-width: 1024px) 384px, 90vw"
                   className="object-cover"
                 />
               ) : (
-                <div className="flex h-full flex-col items-center justify-center gap-3 text-brand-strong">
-                  <span className="flex size-28 items-center justify-center rounded-full bg-surface-raised font-display text-h1 font-extrabold">
-                    RO
+                <div className="relative flex h-full flex-col items-center justify-center gap-6 bg-night-2">
+                  <div className="kd-grid opacity-70 [mask-image:radial-gradient(circle_at_50%_45%,#000_15%,transparent_70%)]" aria-hidden />
+                  <div className="kd-glow kd-drift-a left-1/2 top-[40%] size-56 -translate-x-1/2 -translate-y-1/2 bg-brand-fill opacity-50" aria-hidden />
+                  <KodeiaSymbol size={112} className="kd-float relative drop-shadow-[0_20px_40px_rgba(36,80,224,0.7)]" />
+                  <span className="relative text-center">
+                    <span className="block font-display text-h3 font-extrabold text-ink-strong">Andrés</span>
+                    <span className="mt-1 block font-mono text-[12px] text-ink-muted">Fundador de Kodeia</span>
                   </span>
-                  <span className="text-small text-ink-muted">Foto próximamente</span>
                 </div>
               )}
             </div>
@@ -46,7 +50,7 @@ export function AboutSection({ content }: { content: SiteContent }) {
           <div>
             <p className="text-label font-semibold uppercase tracking-[0.08em] text-brand">Sobre mí</p>
             <h2 className="mt-3 text-h2 sm:text-h1">
-              Hola, soy <span className="kd-text-grad">Andrés Otero</span>
+              Hola, soy <span className="kd-text-grad">Andrés</span>
             </h2>
             <p className="mt-5 text-body-lg text-ink">
               Soy ingeniero de sistemas del Cauca y fundador de Kodeia. Creé Kodeia para que las empresas de la región
