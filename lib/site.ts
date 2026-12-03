@@ -9,7 +9,7 @@ export const SITE = {
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://kodeia.co"),
-  founder: "Robinson Otero",
+  founder: "Andrés Otero",
   region: "Cauca, Colombia",
 }
 

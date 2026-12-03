@@ -27,7 +27,7 @@ export function AboutSection({ content }: { content: SiteContent }) {
               {content.aboutPhotoUrl ? (
                 <Image
                   src={content.aboutPhotoUrl}
-                  alt="Robinson Otero, fundador de Kodeia"
+                  alt="Andrés Otero, fundador de Kodeia"
                   fill
                   sizes="(min-width: 1024px) 384px, 90vw"
                   className="object-cover"
@@ -46,7 +46,7 @@ export function AboutSection({ content }: { content: SiteContent }) {
           <div>
             <p className="text-label font-semibold uppercase tracking-[0.08em] text-brand">Sobre mí</p>
             <h2 className="mt-3 text-h2 sm:text-h1">
-              Hola, soy <span className="kd-text-grad">Robinson Otero</span>
+              Hola, soy <span className="kd-text-grad">Andrés Otero</span>
             </h2>
             <p className="mt-5 text-body-lg text-ink">
               Soy ingeniero de sistemas del Cauca y fundador de Kodeia. Creé Kodeia para que las empresas de la región
