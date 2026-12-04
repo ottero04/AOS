@@ -8,6 +8,7 @@ import {
   FolderKanban, 
   Workflow,
   Inbox,
+  Bot,
   Settings, 
   LogOut,
   Menu,
@@ -42,6 +43,12 @@ const navItems = [
     href: "/admin/mensajes",
     icon: Inbox,
     description: "Formulario de contacto",
+  },
+  {
+    label: "Kode",
+    href: "/admin/kode",
+    icon: Bot,
+    description: "Asistente de la página",
   },
   {
     label: "Configuración",

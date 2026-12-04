@@ -102,6 +102,19 @@ CREATE TABLE IF NOT EXISTS chat_usage (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS chat_usage_ip_idx ON chat_usage (ip, created_at);
+-- Conversaciones con Kode (se borran a los 90 días; la IP se guarda cifrada)
+CREATE TABLE IF NOT EXISTS kode_chats (
+  id TEXT PRIMARY KEY,
+  ip_hash TEXT NOT NULL DEFAULT '',
+  page TEXT NOT NULL DEFAULT '',
+  messages JSONB NOT NULL DEFAULT '[]',
+  turns INT NOT NULL DEFAULT 0,
+  unanswered INT NOT NULL DEFAULT 0,
+  lead BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS kode_chats_updated_idx ON kode_chats (updated_at DESC);
 CREATE TABLE IF NOT EXISTS activity_log (
   id BIGSERIAL PRIMARY KEY,
   action TEXT NOT NULL,
