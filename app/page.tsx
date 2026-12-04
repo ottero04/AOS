@@ -54,7 +54,7 @@ export default async function HomePage() {
         <ContactSection content={content} />
       </main>
       <Footer content={content} />
-      <KodeChat whatsappUrl={whatsappUrl(content)} />
+      <KodeChat whatsappNumber={content.whatsappNumber} page="inicio" />
     </div>
   )
 }

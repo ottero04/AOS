@@ -55,7 +55,7 @@ export default async function ProyectosPage() {
         </section>
       </main>
       <Footer content={content} />
-      <KodeChat whatsappUrl={whatsappUrl(content)} />
+      <KodeChat whatsappNumber={content.whatsappNumber} page="trabajos" />
     </div>
   )
 }

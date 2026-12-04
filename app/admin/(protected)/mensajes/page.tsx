@@ -124,12 +124,26 @@ export default function MensajesPage() {
                   {/* El texto se muestra como texto plano: React escapa cualquier código */}
                   <p className="whitespace-pre-wrap rounded-xl bg-background p-4 text-sm text-foreground">{m.mensaje}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <Button size="sm" asChild className="gap-1.5">
-                      <a href={`mailto:${m.email}?subject=${encodeURIComponent("Re: tu mensaje a Kodeia")}`}>
-                        <Reply className="h-4 w-4" />
-                        Responder
-                      </a>
-                    </Button>
+                    {/@/.test(m.email) ? (
+                      <Button size="sm" asChild className="gap-1.5">
+                        <a href={`mailto:${m.email}?subject=${encodeURIComponent("Re: tu mensaje a Kodeia")}`}>
+                          <Reply className="h-4 w-4" />
+                          Responder
+                        </a>
+                      </Button>
+                    ) : (
+                      <Button size="sm" asChild className="gap-1.5">
+                        {/* Contacto por WhatsApp (dejado desde el chat de Kode) */}
+                        <a
+                          href={`https://wa.me/${(m.email.replace(/\D/g, "").length === 10 ? "57" : "") + m.email.replace(/\D/g, "")}?text=${encodeURIComponent(`Hola ${m.nombre}, te escribo de Kodeia por tu mensaje en la página.`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <Reply className="h-4 w-4" />
+                          Responder por WhatsApp
+                        </a>
+                      </Button>
+                    )}
                     <Button size="sm" variant="outline" onClick={() => markRead(m, false)} className="gap-1.5">
                       <Mail className="h-4 w-4" />
                       Marcar sin leer
