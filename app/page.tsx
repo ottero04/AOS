@@ -6,7 +6,8 @@ import { CasesSection } from "@/components/landing/cases-section"
 import { AboutSection } from "@/components/landing/about-section"
 import { ContactSection } from "@/components/landing/contact-section"
 import { Footer } from "@/components/landing/footer"
-import { getSiteContent, getSuccessCases } from "@/lib/content"
+import { getSiteContent, getSuccessCases, whatsappUrl } from "@/lib/content"
+import { KodeChat } from "@/components/kode/kode-chat"
 import { getPublishedProjects } from "@/lib/projects"
 import { SITE } from "@/lib/site"
 import { RevealObserver } from "@/components/motion/reveal-observer"
@@ -53,6 +54,7 @@ export default async function HomePage() {
         <ContactSection content={content} />
       </main>
       <Footer content={content} />
+      <KodeChat whatsappUrl={whatsappUrl(content)} />
     </div>
   )
 }

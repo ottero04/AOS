@@ -5,7 +5,8 @@ import { Header } from "@/components/landing/header"
 import { Footer } from "@/components/landing/footer"
 import { PublicProjectCard } from "@/components/landing/project-card-public"
 import { getPublishedProjects } from "@/lib/projects"
-import { getSiteContent } from "@/lib/content"
+import { getSiteContent, whatsappUrl } from "@/lib/content"
+import { KodeChat } from "@/components/kode/kode-chat"
 
 export const revalidate = 60
 
@@ -54,6 +55,7 @@ export default async function ProyectosPage() {
         </section>
       </main>
       <Footer content={content} />
+      <KodeChat whatsappUrl={whatsappUrl(content)} />
     </div>
   )
 }

@@ -25,7 +25,7 @@ export async function sendEmailNotification(nombre: string, email: string, mensa
       body: JSON.stringify({
         from,
         to: [to],
-        reply_to: email,
+        ...(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? { reply_to: email } : {}),
         // El prefijo [Kodeia Web] permite filtrar en Gmail y aplicar la etiqueta automáticamente
         subject: `[Kodeia Web] Nuevo mensaje de ${nombre}${servicio ? ` · ${servicio}` : ""}`,
         text: `Nuevo mensaje desde la página web de Kodeia\n\nNombre: ${nombre}\nCorreo: ${email}\nServicio: ${servicio || "No indicado"}\nFecha: ${fecha}\n\n${mensaje}\n\nResponde directamente a este correo para contestarle.`,
