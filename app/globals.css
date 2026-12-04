@@ -341,3 +341,19 @@ html.kd-js .reveal-js.is-in { opacity: 1; transform: none; }
   .kd-marquee, .kd-float, .kd-drift-a, .kd-drift-b, .kd-text-grad, .kd-ring::before, .kd-ping { animation: none !important; }
   html.kd-js .reveal-js { opacity: 1; transform: none; }
 }
+
+/* Campos del chat de Kode */
+.kode-in {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(147, 174, 255, 0.18);
+  background: rgba(17, 28, 49, 0.8);
+  padding: 10px 14px;
+  font-size: 16px; /* 16px en celular evita que iPhone haga zoom al escribir */
+  color: #F3F6FB;
+  outline: none;
+}
+@media (min-width: 640px) { .kode-in { font-size: 14px; } }
+.kode-in::placeholder { color: #7E8BA3; }
+.kode-in:focus { border-color: #6B8EFF; box-shadow: 0 0 0 3px rgba(107, 142, 255, 0.2); }

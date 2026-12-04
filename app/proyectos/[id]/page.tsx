@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { isSafeHttpUrl } from "@/components/landing/project-card-public"
 import { getPublishedProjectById } from "@/lib/projects"
 import { getSiteContent, whatsappUrl } from "@/lib/content"
+import { KodeChat } from "@/components/kode/kode-chat"
 
 export const revalidate = 60
 
@@ -110,6 +111,7 @@ export default async function ProyectoPage({ params }: Params) {
         </section>
       </main>
       <Footer content={content} />
+      <KodeChat whatsappUrl={whatsappUrl(content)} />
     </div>
   )
 }

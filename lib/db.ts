@@ -94,6 +94,14 @@ ALTER TABLE automations ADD COLUMN IF NOT EXISTS case_solution TEXT NOT NULL DEF
 ALTER TABLE automations ADD COLUMN IF NOT EXISTS case_result TEXT NOT NULL DEFAULT '';
 ALTER TABLE automations ADD COLUMN IF NOT EXISTS client_permission BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS servicio TEXT NOT NULL DEFAULT '';
+-- Uso del chat de Kode (para limitar abusos y costos)
+CREATE TABLE IF NOT EXISTS chat_usage (
+  id BIGSERIAL PRIMARY KEY,
+  ip TEXT NOT NULL,
+  ai BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS chat_usage_ip_idx ON chat_usage (ip, created_at);
 CREATE TABLE IF NOT EXISTS activity_log (
   id BIGSERIAL PRIMARY KEY,
   action TEXT NOT NULL,
